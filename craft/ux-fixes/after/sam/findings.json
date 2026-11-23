@@ -1,0 +1,15 @@
+{"score": 8, "goal_reached": "yes", "actions": 30,
+ "issues": [
+  {"title": "Home card reading order puts demo finding and chip list before the h3 product heading", "severity": "minor", "page": "/", "screens": ["07","08"], "repro": ["goto /", "key Tab", "key Enter", "key Tab"]},
+  {"title": "Screenshots are Tab stops linking to raw PNG files; figure captions announced twice", "severity": "minor", "page": "/work/policylens/", "screens": ["19","23"], "repro": ["goto /work/policylens/", "key Tab x2", "key Enter", "key Tab x6"]},
+  {"title": "Duplicate MP and Home links in case-page header; MP link 34px wide", "severity": "minor", "page": "/work/policylens/", "screens": ["13"], "repro": ["goto /work/policylens/", "key Tab x2"]},
+  {"title": "Inline text links under 44px tall (21-22px)", "severity": "minor", "page": "/ and /work/policylens/", "screens": ["04","21","26"], "repro": ["goto /", "key Tab x3"]},
+  {"title": "Focus ring overlaps the line above and is clipped at viewport bottom", "severity": "cosmetic", "page": "/work/policylens/", "screens": ["30"], "repro": ["goto /work/policylens/", "Tab to 'Design history and earlier captures'", "key Space", "key Tab"]}
+ ],
+ "improvements": [
+  {"title": "Put the h3 product heading first in each home card", "impact": "medium", "screens": ["07","08"], "why": "Heading navigation lands after the finding; first stop is an AWS link before the product is named."},
+  {"title": "Unlink screenshots or name them 'Open full-size screenshot'", "impact": "medium", "screens": ["19","23"], "why": "Three extra Tab stops on the case page that lead to bare images."},
+  {"title": "One 44x44 home link in the case-page header", "impact": "low", "screens": ["13"], "why": "MP and Home are consecutive stops to the same URL."},
+  {"title": "Say when a link leaves the site", "impact": "low", "screens": ["26"], "why": "'Run locally' and 'Results and reproducible tests' go to GitHub with no hint."},
+  {"title": "Add scroll-margin and tighter focus rings on inline links", "impact": "low", "screens": ["30"], "why": "Focused link sat on the bottom edge with a ring overlapping text."}
+ ]}

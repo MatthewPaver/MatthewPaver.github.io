@@ -105,7 +105,7 @@
   .brand { min-width: 44px; justify-content: center; }
   .brand-mark { min-width: 40px; min-height: 40px; width: auto; height: auto; font-size: .875rem; }
   .nav-links { gap: 2px; }
-  .portfolio-landing .nav-links a { min-width: 44px; justify-content: center; padding-inline: 6px; font-size: .875rem; }
+  .portfolio-landing .nav-links a { min-width: 44px; justify-content: center; padding-inline: 0.43em; font-size: .875rem; }
   .landing-hero h1 { margin-bottom: 16px; }
   .landing-hero .hero-actions { margin-top: 22px; }
   [data-ui] .lc-bar { flex-wrap: wrap; gap: 2px 12px; padding: 10px 14px; }

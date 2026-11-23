@@ -1,0 +1,17 @@
+{"score": 7, "goal_reached": "yes", "actions": 30,
+ "issues": [
+  {"title": "Case page action links, skip link and Design history disclosure stay at fixed 16px (body font-size: 16px) and do not grow with 200% text", "severity": "major", "page": "/work/policylens/", "screens": ["09","17","29"], "repro": ["goto /work/policylens/", "scroll 700", "scroll to end", "key Tab"]},
+  {"title": "Product screenshots unreadable on phone at any text size; screenshot link has empty accessible name", "severity": "major", "page": "/work/policylens/", "screens": ["09","10","15","22"], "repro": ["goto /work/policylens/", "scroll 700", "scroll 700"]},
+  {"title": "Sticky header wraps to three rows at 200% text and covers ~18% of the screen (147-155px of 839px)", "severity": "minor", "page": "/", "screens": ["02","11","26"], "repro": ["goto /", "scroll 700"]},
+  {"title": "'Open the PolicyLens example' button 405px wide, extends past 412px viewport and is clipped", "severity": "minor", "page": "/", "screens": ["03"], "repro": ["goto /", "scroll 700", "scroll 700"]},
+  {"title": "Subject filter select text truncated to 'All subje'", "severity": "minor", "page": "/work/", "screens": ["22"], "repro": ["goto /work/", "scroll 700"]},
+  {"title": "Same write-up linked as 'Evidence, cases and limits', 'Read the case study' and near 'Technical evidence'; first label unclear to non-technical reader", "severity": "minor", "page": "/", "screens": ["07","09","23"], "repro": ["goto /", "scroll to PolicyLens card", "goto /work/"]},
+  {"title": "Faint vertical decorative lines cross text on dark sections", "severity": "cosmetic", "page": "/", "screens": ["06","07","19","26"], "repro": ["goto /", "tapXY 242,78"]}
+ ],
+ "improvements": [
+  {"title": "Set body font-size to 1rem so every label scales", "impact": "high", "screens": ["09","17","29"], "why": "Main next-step links on the case page stay small while body text is 200%."},
+  {"title": "Describe and crop screenshots", "impact": "high", "screens": ["10","15"], "why": "Screenshots are unreadable at phone width; a sentence and a close-up give the same information."},
+  {"title": "Compact or non-sticky header at large text", "impact": "medium", "screens": ["02","11"], "why": "Header takes almost a fifth of the screen on every scroll."},
+  {"title": "One plain label for the project write-up link", "impact": "medium", "screens": ["07","23"], "why": "'Evidence, cases and limits' did not read as the plain story a visitor wants."},
+  {"title": "Name and plain one-line description on the first screen", "impact": "medium", "screens": ["01"], "why": "Headline is abstract; the name only appears at the bottom edge of the first screen."}
+ ]}

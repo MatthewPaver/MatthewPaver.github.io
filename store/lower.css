@@ -220,7 +220,7 @@
 @media (max-width: 359px) {
   .portfolio-landing .topbar { gap: 8px; }
   .portfolio-landing .nav-links { gap: 0; }
-  .portfolio-landing .nav-links a { padding-inline: 3px; }
+  .portfolio-landing .nav-links a { padding-inline: 0.22em; }
 }
 
 /* Verified UX fixes, Nov 2026 */

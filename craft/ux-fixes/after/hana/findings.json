@@ -1,0 +1,17 @@
+{"score": 8, "goal_reached": "yes", "actions": 19,
+ "issues": [
+  {"title": "Current role and experience below the fold on small phone", "severity": "minor", "page": "/", "screens": ["01","02"], "repro": ["goto /"]},
+  {"title": "Hero primary button is a demo; CV and contact are secondary text links", "severity": "minor", "page": "/", "screens": ["02"], "repro": ["goto /", "scroll 500"]},
+  {"title": "Same PolicyLens S3 finding shown twice on home page", "severity": "minor", "page": "/", "screens": ["02","03","05","06"], "repro": ["goto /", "scroll 500", "scroll 500", "scroll 500", "wait 2500", "scroll 500"]},
+  {"title": "Animated timeline shows empty block until animation plays", "severity": "cosmetic", "page": "/", "screens": ["04","05"], "repro": ["goto /", "scroll 500", "scroll 500", "scroll 500"]},
+  {"title": "Only LinkedIn contact on site; email only inside PDF", "severity": "minor", "page": "/#about", "screens": ["14"], "repro": ["goto /", "tapRole About", "scroll 500", "scroll 500", "scroll 500", "scroll 600"]},
+  {"title": "Header nav differs between home and /work/; 34px logo and 21px inline link targets on /work/", "severity": "minor", "page": "/work/", "screens": ["01","17"], "repro": ["goto /", "tapRole All work"]},
+  {"title": "Header briefly offset during smooth scroll to #about", "severity": "cosmetic", "page": "/", "screens": ["10","16"], "repro": ["goto /", "scroll 500 x6", "tapRole About"]}
+ ],
+ "improvements": [
+  {"title": "Put current role and years of experience in the first lines of the hero", "impact": "high", "screens": ["01","02"], "why": "Hiring managers decide on employer and seniority; it is currently on screen two."},
+  {"title": "Add an email contact next to LinkedIn", "impact": "medium", "screens": ["02","14"], "why": "Fastest way to book a call; email exists only in the PDF."},
+  {"title": "Remove the duplicated PolicyLens example and shorten the home page", "impact": "medium", "screens": ["02","06","08"], "why": "Home page is about 24 phone screens; repetition makes it feel longer."},
+  {"title": "Show timeline text without waiting for animation", "impact": "low", "screens": ["04","05"], "why": "Blank area looks like a stalled page to skimmers."},
+  {"title": "Consistent header nav and 44px targets on /work/", "impact": "low", "screens": ["17"], "why": "Nav labels change between pages; logo and inline link are under 44px."}
+ ]}

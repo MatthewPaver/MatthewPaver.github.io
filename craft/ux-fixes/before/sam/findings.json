@@ -1,0 +1,21 @@
+{
+ "score": 8,
+ "goal_reached": "yes",
+ "actions": 24,
+ "note": "Screen reader judged from Playwright ariaSnapshot and focus data: an approximation, not a real screen reader. Chromium-based iPhone 13 emulation, not real iOS Safari/VoiceOver.",
+ "issues": [
+  {"title": "Skip links and in-page anchors move the reading position but focus stays on body, so nothing is announced", "severity": "minor", "page": "/ and /work/policylens/", "screens": ["03", "16"], "repro": ["goto /", "key Tab", "key Enter"]},
+  {"title": "Every home card repeats the generic link names 'Open the example' and 'Evidence, cases and limits'", "severity": "minor", "page": "/", "screens": ["05", "06"], "repro": ["goto /", "key Tab", "key Enter", "key Tab", "key Tab", "key Tab"]},
+  {"title": "Card finding comes before the card's h3 in DOM order, and the s3:GetObject finding is announced three times (hero, card, case page)", "severity": "minor", "page": "/", "screens": ["03", "04"], "repro": ["goto /", "key Tab", "key Enter", "key Tab"]},
+  {"title": "Design history and screenshot links have vague names and open raw PNGs with no alt text", "severity": "minor", "page": "/work/policylens/", "screens": ["21", "22", "23"], "repro": ["goto /work/policylens/ via keyboard", "Tab to 'Design history and earlier captures'", "key Space", "key Tab", "key Tab"]},
+  {"title": "Small inline targets, e.g. JSON download link 22 px tall", "severity": "minor", "page": "/work/policylens/", "screens": ["19"], "repro": ["case page", "Tab to 'Download the example review record (JSON)'"]},
+  {"title": "'Try PolicyLens' opens the AWS example while the intro describes the made-up database example; 'committed fixture' jargon", "severity": "cosmetic", "page": "/work/policylens/", "screens": ["07", "12", "13"], "repro": ["case page", "Tab to 'Try PolicyLens'"]}
+ ],
+ "improvements": [
+  {"title": "Add tabindex=-1 to skip and in-page targets so focus moves with them", "impact": "high", "screens": ["03", "16"], "why": "After Enter on a skip link, focus is null, so a screen reader announces nothing and the VoiceOver cursor may stay at the top."},
+  {"title": "Unique card link names that include the product name", "impact": "medium", "screens": ["05", "06"], "why": "In a links list, 'Open the example' appears once per card with no context."},
+  {"title": "Put each card's heading before its visual finding in the DOM, and stop assistive technology reading the hero finding again", "impact": "medium", "screens": ["03", "04"], "why": "The first stop after the skip link is a source link inside a card I have not yet been told the name of."},
+  {"title": "Do not link screenshots to raw PNGs, or label those links as images", "impact": "low", "screens": ["22", "23"], "why": "Raw image files are dead ends for blind users, and names like 'review before' are vague."},
+  {"title": "Pad standalone links to 44 px", "impact": "low", "screens": ["19"], "why": "The JSON download link is 22 px tall."}
+ ]
+}

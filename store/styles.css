@@ -2187,18 +2187,21 @@ img[src$="/projectlens-questions.png"] {
 .button:active, .work-launch:active, .case-primary:active, .screening-tabs button:active, .work-filters button:active { transform: scale(.98); transition: transform 100ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .button:active, .work-launch:active, .case-primary:active, .screening-tabs button:active, .work-filters button:active { transform: none; } }
 
-/* Shared header (verified UX fixes, Nov 2026): every page keeps all four links on phones,
-   and the links wrap onto a second row at large text sizes instead of running off-screen. */
-.topbar { flex-wrap: wrap; row-gap: 0; }
-.nav-links { flex-wrap: wrap; justify-content: flex-end; }
+/* Shared header (verified UX fixes, Nov 2026): every page keeps all four links on phones.
+   At large text sizes the header stays one row and the links scroll sideways inside it,
+   so nothing runs off-screen and the pinned header does not grow to cover the page. */
+.brand { flex: none; }
+.nav-links { flex-wrap: nowrap; justify-content: flex-start; margin-left: auto; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { flex: none; }
 .brand-mark { min-width: 34px; min-height: 34px; width: auto; height: auto; padding-inline: 0.2em; }
 @media (max-width: 640px) {
   .topbar { gap: 12px; }
   .nav-links { gap: 2px; }
-  .nav-links a { min-width: 44px; justify-content: center; padding-inline: 6px; white-space: nowrap; }
+  .nav-links a { min-width: 44px; justify-content: center; padding-inline: 0.43em; white-space: nowrap; }
 }
 @media (max-width: 359px) {
   .topbar { gap: 8px; }
   .nav-links { gap: 0; }
-  .nav-links a { padding-inline: 3px; }
+  .nav-links a { padding-inline: 0.22em; }
 }

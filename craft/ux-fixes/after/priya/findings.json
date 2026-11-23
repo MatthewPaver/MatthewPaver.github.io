@@ -1,0 +1,23 @@
+{
+  "score": 8,
+  "goal_reached": "yes",
+  "actions": 28,
+  "issues": [
+    {"title": "No direct contact (email or form) and no statement on contract availability; LinkedIn is the only route", "severity": "major", "page": "/#about", "screens": ["01","11","15"], "repro": ["goto /", "tapRole link About", "wait 2000", "scroll 650", "scroll 650"]},
+    {"title": "Blank gap with a lone cyan cursor bar under the 'AWS Support policy v19 to v20' pill", "severity": "minor", "page": "/", "screens": ["03"], "repro": ["goto /", "scroll 650", "scroll 650"]},
+    {"title": "Same s3:GetObject finding card repeated one screen apart on home", "severity": "minor", "page": "/", "screens": ["02","03"], "repro": ["goto /", "scroll 650", "scroll 650"]},
+    {"title": "Navigation differs between home (Method, no Home) and inner pages (Home, no Method); logo target shrinks to 34px wide", "severity": "minor", "page": "/work/policylens/", "screens": ["01","05","16"], "repro": ["goto /", "scroll 650 x3", "tapXY 98,660"]},
+    {"title": "About link from an inner page triggers a long smooth scroll; mid-scroll the header shifts and Method shows as current", "severity": "minor", "page": "/#about", "screens": ["12","13"], "repro": ["goto /work/policylens/", "tapRole link About", "wait 2000"]},
+    {"title": "Inline text links under 44px tall (About me, AWS bulletin, README source, JSON download, working code)", "severity": "minor", "page": "/", "screens": ["01","03","08","11","16"], "repro": ["goto /", "scroll 1300"]},
+    {"title": "Decorative vertical lines pass through body text at screen edges", "severity": "cosmetic", "page": "/", "screens": ["04","15"], "repro": ["goto /", "scroll 650", "scroll 650", "scroll 650"]},
+    {"title": "Case hero screenshot links to bare PNG with tiny text and no navigation", "severity": "cosmetic", "page": "/work/policylens/", "screens": ["28"], "repro": ["goto /work/policylens/", "tapXY 215,700"]},
+    {"title": "Copy: unexplained 'grounding check' vs 'demo has no AI'; missing full stop in Limits; '1 project and 0 code examples'", "severity": "cosmetic", "page": "/", "screens": ["04","08","18"], "repro": ["goto /", "scroll 650 x3"]}
+  ],
+  "improvements": [
+    {"title": "Add a 'Working with me' line with availability and a direct contact", "impact": "high", "screens": ["01","15"], "why": "A founder convinced by the work has only LinkedIn and no idea whether he takes contract work alongside a full-time role."},
+    {"title": "Fix the empty animated block and remove the duplicate s3:GetObject card", "impact": "medium", "screens": ["02","03"], "why": "The gap looks broken and the repeat wastes the second screen of the home page."},
+    {"title": "One consistent nav on every page with a 44px logo target", "impact": "medium", "screens": ["01","05"], "why": "Method disappears and Home appears when moving between pages."},
+    {"title": "Keep decorative edge lines away from text on phones", "impact": "low", "screens": ["04","15"], "why": "Lines cross words at the edges of the text column."},
+    {"title": "Explain or align the AI wording between home card and case page", "impact": "low", "screens": ["04","08"], "why": "'Grounding check' is jargon and seems to contradict 'the browser demo has no AI'."}
+  ]
+}

@@ -1,0 +1,18 @@
+{"score": 7, "goal_reached": "partly", "actions": 18,
+ "issues": [
+  {"title": "No email, phone or location on the site; only LinkedIn and a CV PDF download", "severity": "major", "page": "/", "screens": ["01","07","11","17"], "repro": ["goto /", "scroll 10000", "tapText Contact me on LinkedIn"]},
+  {"title": "Slow first paint on slow 3G: home blank ~4.1 s; All work largest image at 8.7 s, load ~14 s", "severity": "major", "page": "/ and /work/", "screens": ["01","15","16"], "repro": ["goto /", "tapRole link All work", "scroll 600"]},
+  {"title": "Empty ~250 px gap on All work while search controls and first image load", "severity": "minor", "page": "/work/", "screens": ["15","18"], "repro": ["goto /", "tapRole link All work"]},
+  {"title": "Contact on LinkedIn sits on the fold of the first screen, only top pixels visible", "severity": "minor", "page": "/", "screens": ["01"], "repro": ["goto /"]},
+  {"title": "Inline text links under 44 px tall (See all seven on All work, About me, working code, retrospective); /work/ logo 34 px wide", "severity": "minor", "page": "/ and /work/", "screens": ["01","17","18"], "repro": ["goto /"]},
+  {"title": "Header menu differs between home and All work (Method missing, Home added, layout changes)", "severity": "cosmetic", "page": "/work/", "screens": ["01","15"], "repro": ["goto /", "tapRole link All work"]},
+  {"title": "Same PolicyLens finding box shown twice in a row; timeline draws in pieces on scroll; home is 12,843 px tall", "severity": "cosmetic", "page": "/", "screens": ["02","03","04","05"], "repro": ["goto /", "scroll 400", "scroll 700", "scroll 500"]},
+  {"title": "Translucent sticky header shows body text behind it", "severity": "cosmetic", "page": "/", "screens": ["02","03"], "repro": ["goto /", "scroll 400"]}
+ ],
+ "improvements": [
+  {"title": "Add a mailto email link and location in hero and footer", "impact": "high", "screens": ["01","07"], "why": "Recruiter's goal is contact details; today they are only inside the CV PDF."},
+  {"title": "Add Contact to the top menu or lift the contact link above the fold", "impact": "high", "screens": ["01"], "why": "Contact link is cut at the bottom of the first screen; About section is 11,000 px down."},
+  {"title": "Inline critical CSS and serve WebP/AVIF screenshots with mobile srcset", "impact": "medium", "screens": ["01","15","16"], "why": "4.1 s blank home and 8.7 s LCP on All work on slow 3G; images are 100-250 KB each at 1200+ px."},
+  {"title": "Do not reserve blank space for search controls before JS loads on All work", "impact": "medium", "screens": ["15"], "why": "Slow visitors see a hole instead of the first card."},
+  {"title": "Drop the repeated PolicyLens box or add a skip-to-contact link", "impact": "medium", "screens": ["02","05","07"], "why": "Home is 17 screens tall; repetition costs a skimming recruiter time."}
+ ]}

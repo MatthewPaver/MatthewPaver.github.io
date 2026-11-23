@@ -1,0 +1,21 @@
+{"score": 6, "goal_reached": "yes", "actions": 26,
+ "notes": "Text size approximated with root font-size 200% (rem/em only), applied via CSSOM in results/george/run-george.js because the shared run.js injection failed (null documentElement, then CSP blocks inline style). Not identical to a phone's 200% text setting.",
+ "issues": [
+  {"title": "Home header CV (PDF) link pushed off-screen and untappable at 200% text; MP monogram overflows its box", "severity": "major", "page": "/", "screens": ["01","22","26"], "repro": ["goto /", "tapRole link \"CV (PDF)\" nth 0"]},
+  {"title": "Home PolicyLens sample card clips text at its right edge", "severity": "major", "page": "/", "screens": ["03","04"], "repro": ["goto /", "scroll 700", "scroll 700", "scroll 700"]},
+  {"title": "Home page about 35 screens long at large text; name and first project far below the first screen", "severity": "major", "page": "/", "screens": ["01","02","05","09"], "repro": ["goto /", "scroll 700 x3", "scroll 800 x5"]},
+  {"title": "'See all work' and 'Pause animation' run together", "severity": "minor", "page": "/", "screens": ["04"], "repro": ["goto /", "scroll 700 x3"]},
+  {"title": "Header labels wrap into stacks and search placeholder truncated on All work", "severity": "minor", "page": "/work/", "screens": ["10"], "repro": ["goto /", "tapRole link \"All work\""]},
+  {"title": "Navigation items differ on each page; About and Method missing outside home", "severity": "minor", "page": "/work/, /work/policylens/", "screens": ["01","10","14"], "repro": ["goto /", "tapRole link \"All work\"", "tapRole link \"Read the case study\""]},
+  {"title": "Case study action links stay small while body text is 200%", "severity": "minor", "page": "/work/policylens/", "screens": ["15"], "repro": ["goto /work/", "tapRole link \"Read the case study\"", "scroll 800"]},
+  {"title": "Unexplained jargon (AWS, JSON, S3, grounding check) for non-technical readers", "severity": "minor", "page": "/", "screens": ["01","07","16"], "repro": ["goto /", "scroll 800"]},
+  {"title": "Decorative vertical lines cross text", "severity": "cosmetic", "page": "/", "screens": ["07","08","23"], "repro": ["goto /", "scroll 700 x3", "scroll 800 x3"]},
+  {"title": "s3:GetObject breaks mid-word", "severity": "cosmetic", "page": "/", "screens": ["06"], "repro": ["goto /", "scroll 700 x3", "scroll 800 x2"]}
+ ],
+ "improvements": [
+  {"title": "Wrap or collapse the header nav at large text sizes", "impact": "high", "screens": ["01","10"], "why": "CV link is clipped and untappable; labels stack on All work."},
+  {"title": "Wrap text and long identifiers inside the home PolicyLens card", "impact": "high", "screens": ["03","04","06"], "why": "Sentences are cut off and look broken."},
+  {"title": "Put name, role and one 'read an example' link on the first screen; shorten home", "impact": "high", "screens": ["01","05"], "why": "At 200% text the first screen is only the headline and the page is about 35 screens."},
+  {"title": "Use the same nav, including About, on every page", "impact": "medium", "screens": ["01","10","14"], "why": "About disappears after leaving home."},
+  {"title": "Size small links in rem and space out adjacent controls", "impact": "medium", "screens": ["04","15"], "why": "Some links do not grow with text; two controls read as one."}
+ ]}

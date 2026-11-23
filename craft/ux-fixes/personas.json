@@ -1,0 +1,51 @@
+{
+ "hana": {
+  "profile": "Hiring manager, 41, impatient, reads on a small phone between meetings. Gives a site seconds.",
+  "goal": "Decide in under a minute whether Matthew is worth a call, and find his CV.",
+  "device": "iPhone SE",
+  "theme": "light",
+  "textScale": 1,
+  "network": "fast"
+ },
+ "george": {
+  "profile": "Retired civil servant, 72, not technical, uses 200% text size.",
+  "goal": "Understand what Matthew does and read one project without zooming.",
+  "device": "Pixel 7",
+  "theme": "light",
+  "textScale": 2,
+  "network": "fast"
+ },
+ "priya": {
+  "profile": "Founder looking for a contractor, 35, dark mode everywhere, large phone.",
+  "goal": "Find a project like her problem (cloud permissions) and judge whether it is real work.",
+  "device": "iPhone 15 Pro Max",
+  "theme": "dark",
+  "textScale": 1,
+  "network": "fast"
+ },
+ "tom": {
+  "profile": "Recruiter, 29, on a train with a weak signal, mid-range Android.",
+  "goal": "Get the gist and the contact details before the signal drops.",
+  "device": "Galaxy S8",
+  "theme": "light",
+  "textScale": 1,
+  "network": "slow3g"
+ },
+ "sam": {
+  "profile": "Engineer, 38, blind, uses a screen reader and a keyboard on a phone with a Bluetooth keyboard.",
+  "goal": "Reach and understand one case study using only the keyboard and what a screen reader would announce.",
+  "device": "iPhone 13",
+  "theme": "light",
+  "textScale": 1,
+  "network": "fast",
+  "keyboardOnly": true
+ },
+ "ines": {
+  "profile": "Senior engineer, 45, sceptical, checks every claim before believing it.",
+  "goal": "Pick one headline claim on the home page and trace it to its source and its limits.",
+  "device": "Pixel 5",
+  "theme": "light",
+  "textScale": 1,
+  "network": "fast"
+ }
+}

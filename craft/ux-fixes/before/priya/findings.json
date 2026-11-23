@@ -1,0 +1,22 @@
+{
+  "score": 7,
+  "goal_reached": "partly",
+  "actions": 26,
+  "issues": [
+    {"title": "Catalogue search returns nothing for 'cloud', 'permissions' and 'cloud permissions' (whole-phrase substring match)", "severity": "major", "page": "/work/", "screens": ["18", "20", "22"], "repro": ["goto /work/", "tapXY 215,360", "type permissions", "key Control+a", "type cloud", "key Control+a", "type permission"]},
+    {"title": "No contact route except LinkedIn and no statement of contract availability; case pages end without contact", "severity": "major", "page": "/#about", "screens": ["25", "26"], "repro": ["goto /", "tapRole link About", "scroll 600"]},
+    {"title": "CV (PDF) link hidden from case page header on phones by .nav-links a:nth-child(3) rule", "severity": "minor", "page": "/work/policylens/", "screens": ["06", "10"], "repro": ["goto /", "scroll 600 x4", "tapText Evidence, cases and limits"]},
+    {"title": "Inconsistent headers across page types and a second, older PolicyLens page (preview.html) with six buttons and jargon", "severity": "minor", "page": "/preview.html?app=policylens", "screens": ["01", "06", "14", "16"], "repro": ["goto /work/policylens/#technical-evidence", "tapText Design history and earlier captures", "tapRole link Earlier technical walkthrough"]},
+    {"title": "Case page CTAs 'Try PolicyLens' vs 'Try the made-up example' do not say which is the real AWS change", "severity": "minor", "page": "/work/policylens/", "screens": ["06"], "repro": ["goto /work/policylens/"]},
+    {"title": "Small targets and an unnamed screenshot link that opens a bare PNG outside the site", "severity": "minor", "page": "/work/policylens/", "screens": ["01", "07", "08"], "repro": ["goto /work/policylens/", "scroll 300", "tapXY 215,500"]},
+    {"title": "'See all work' and 'Pause animation' run together with no gap", "severity": "cosmetic", "page": "/", "screens": ["02"], "repro": ["goto /", "scroll 600"]},
+    {"title": "Dark mode: bright ProjectLens card, cyan edge lines and stray cursor bar with empty gap", "severity": "cosmetic", "page": "/", "screens": ["03", "04", "05"], "repro": ["goto /", "scroll 600 x4"]}
+  ],
+  "improvements": [
+    {"title": "Add a direct contact route and an availability line for clients", "impact": "high", "screens": ["25", "26"], "why": "A founder reaching the end of a convincing case study has no way to ask about a contract except LinkedIn, and About says he is employed full time."},
+    {"title": "Word-level, plural-tolerant catalogue search including home page labels", "impact": "high", "screens": ["18", "20", "22"], "why": "The words used in the hero and the 'Cloud security' label return no results."},
+    {"title": "Rename case page buttons to real vs made-up example and keep one main action", "impact": "medium", "screens": ["06"], "why": "Five links with overlapping meaning at the top of the page."},
+    {"title": "One consistent header; stop hiding the CV link on case pages", "impact": "medium", "screens": ["01", "06", "14", "16"], "why": "Each page type has different navigation; CV disappears on case pages."},
+    {"title": "Retire or label the old preview walkthrough; name the screenshot link", "impact": "low", "screens": ["07", "08", "14"], "why": "Duplicate project page with jargon, and tapping a screenshot leaves the site."}
+  ]
+}

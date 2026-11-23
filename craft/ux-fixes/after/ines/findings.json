@@ -1,0 +1,19 @@
+{"score": 8, "goal_reached": "yes", "actions": 27,
+ "issues": [
+  {"title": "Home card quotes 21 of 30 without the 'rules tuned on earlier sets, not production accuracy' caveat", "severity": "minor", "page": "/", "screens": ["04","09"], "repro": ["goto /", "scroll 700", "scroll 700", "scroll 600", "tapRole link 'Evidence, cases and limits for PolicyLens'", "scroll 650", "scroll 650", "scroll 650"]},
+  {"title": "Named MFA miss worded differently on home and case page", "severity": "minor", "page": "/work/policylens/", "screens": ["04","09"], "repro": ["goto /", "scroll to PolicyLens card", "tapRole link 'Evidence, cases and limits for PolicyLens'", "scroll to Evidence"]},
+  {"title": "PolicyLens limits differ between home, All work and case page", "severity": "minor", "page": "/work/", "screens": ["04","09","17"], "repro": ["goto /", "scroll 2000", "tapRole link 'All work'", "scroll 600"]},
+  {"title": "All work says 'Open the real AWS incident'; case page says 'real AWS change' that AWS reverted", "severity": "minor", "page": "/work/", "screens": ["17","06","08"], "repro": ["goto /", "tapRole link 'All work'", "scroll 600"]},
+  {"title": "Method nav item stays highlighted after scrolling back to top", "severity": "minor", "page": "/", "screens": ["19","25","26"], "repro": ["goto /", "tapRole link 'Method'", "scroll -8000", "scroll 700"]},
+  {"title": "Nav differs between home and inner pages (Method missing, logo 34px wide); Method section headed 'How I work'", "severity": "minor", "page": "/work/policylens/", "screens": ["01","06","16","20"], "repro": ["goto /", "open PolicyLens case page"]},
+  {"title": "Unexplained jargon: grounding check, deterministic permission check, set 5/heldout5", "severity": "minor", "page": "/", "screens": ["04","20","08"], "repro": ["goto /", "scroll to PolicyLens card", "tapRole link 'Method'"]},
+  {"title": "Inline links under 44px and a screenshot link with empty accessible name", "severity": "minor", "page": "/work/policylens/", "screens": ["01","03","06","15"], "repro": ["goto /", "tapRole link 'Evidence, cases and limits for PolicyLens'"]},
+  {"title": "Decorative vertical lines cross body text on dark sections", "severity": "cosmetic", "page": "/", "screens": ["04","20","21"], "repro": ["goto /", "tapRole link 'Method'", "scroll 650"]}
+ ],
+ "improvements": [
+  {"title": "Put the tuning caveat beside 21 of 30 on the home card", "impact": "high", "screens": ["04","09"], "why": "The headline number reads as accuracy until you reach the case page."},
+  {"title": "One wording for the MFA miss and one core limit line across surfaces", "impact": "medium", "screens": ["04","09","17"], "why": "Sceptical readers compare surfaces and differing wording looks like two different facts."},
+  {"title": "Show the 30-case results table on the case page", "impact": "medium", "screens": ["08","12"], "why": "The trail currently ends on GitHub; the claim should be checkable on the site."},
+  {"title": "Replace 'incident' with 'change' on All work", "impact": "low", "screens": ["17"], "why": "AWS says the permission could not be used; 'incident' overstates."},
+  {"title": "Fix stuck Method highlight and unify nav", "impact": "low", "screens": ["06","19","25"], "why": "Wrong current-location cue and missing Method link on inner pages."}
+ ]}

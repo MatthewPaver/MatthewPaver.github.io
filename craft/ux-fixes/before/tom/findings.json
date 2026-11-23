@@ -1,0 +1,16 @@
+{"score": 6, "goal_reached": "partly", "actions": 21,
+ "issues": [
+  {"title": "No email or direct contact; only a LinkedIn button at the bottom of an 12,627 px home page, absent from All work and case pages", "severity": "major", "page": "/", "screens": ["01","04","05","06","14","21"], "repro": ["goto /", "tapRole link About", "scroll 600", "scroll 800"]},
+  {"title": "\"CV (PDF)\" links to a GitHub blob viewer page, not a PDF file (heavy on slow 3G)", "severity": "major", "page": "/", "screens": ["09","10"], "repro": ["goto /", "tapRole link \"CV (PDF)\" nth 0"]},
+  {"title": "Slow loads on 3G: home 6.0 s, All work about 10.5 s to load, case page 4.6 s; Back after an external link does a full 7 s reload", "severity": "minor", "page": "/work/", "screens": ["01","08","10","11","12","19"], "repro": ["goto /", "tapText \"Contact me on LinkedIn\"", "back", "tapRole link \"All work\"", "wait 1000"]},
+  {"title": "Top nav differs on every page; case pages have no CV or contact link", "severity": "minor", "page": "/work/policylens/", "screens": ["01","12","19"], "repro": ["goto /", "tapRole link \"All work\"", "goto /work/policylens/"]},
+  {"title": "Code-like jargon (s3:GetObject, AWSSupportServiceRolePolicy) in the first card a recruiter sees; confusing 5 of 7 vs 7 plus 2 counts", "severity": "minor", "page": "/", "screens": ["01","02","12"], "repro": ["goto /", "scroll 600"]},
+  {"title": "\"See all workPause animation\" run together; stray cyan bar under chip; misaligned Experiments line with 21 px links", "severity": "cosmetic", "page": "/", "screens": ["02","03","14"], "repro": ["goto /", "scroll 600", "scroll 700"]}
+ ],
+ "improvements": [
+  {"title": "Add an email link and a Contact nav item, and put contact plus CV in every footer", "impact": "high", "screens": ["04","05","06","14","21"], "why": "The only contact is LinkedIn, 11,000 px down the home page; unusable on a weak signal."},
+  {"title": "Link CV (PDF) straight to a same-site PDF file", "impact": "high", "screens": ["01","09"], "why": "The label promises a PDF but opens a heavy GitHub page."},
+  {"title": "Short recruiter summary (current role, education, contact) near the top of the home page", "impact": "medium", "screens": ["01","04"], "why": "The most useful recruiter facts are at the very end of the page."},
+  {"title": "One consistent nav on every page", "impact": "medium", "screens": ["01","12","19"], "why": "Three different navs; case pages lose CV and contact."},
+  {"title": "Lighter All work page and keep pages in the back/forward cache", "impact": "medium", "screens": ["08","10","12"], "why": "All work takes about 10.5 s to load and Back reloads for about 7 s."}
+ ]}

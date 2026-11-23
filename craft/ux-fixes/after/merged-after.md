@@ -1,0 +1,26 @@
+# Merged re-test findings on the FIXED build (http://localhost:4360), deduplicated
+
+A01 major. No email, phone or form on the site and no line on contract availability; LinkedIn and the CV PDF are the only routes. (tom, priya, hana minor) NOTE: adding an email was explicitly out of scope (Matt's decision); judge only whether the LinkedIn route is now present and findable.
+A02 major. Some text stays at a fixed 16px while body text doubles at 200% (case page action links, skip link, "Design history" disclosure), said to be caused by body { font-size: 16px } in store/styles.css. (george)
+A03 major. Product screenshots on the case page unreadable at phone width; the case hero screenshot link has an empty accessible name / opens a bare PNG. (george, priya, sam, ines) (Round 1 verifier ruled the empty-name part a FALSE ALARM: named by image alt.)
+A04 major. Slow first paint on slow 3G: home blank about 4.1 s; All work largest image at 8.7 s, load about 14 s; the local server does not compress files. (tom)
+A05 minor. At 200% text the sticky header wraps to three rows and covers about 18% of the screen. (george)
+A06 minor. "Open the PolicyLens example" button 405px wide, past the 412px screen at 200% text. (george) NOTE: a fix landed after george's run (commit 9e5c2b6); check the current build.
+A07 minor. /work/ Subject filter select shows "All subje" at 200% text. (george)
+A08 minor. The same case study is linked as "Evidence, cases and limits", "Read the case study" and near "Technical evidence". (george)
+A09 minor. Current role below the fold on the smallest phone (320x568). (hana)
+A10 minor. The same PolicyLens s3:GetObject finding appears twice on home (hero, then first card). (hana, priya, tom)
+A11 minor. Navigation differs between home (Method, no Home) and inner pages (Home, no Method); logo link 34px wide; case header has both MP and Home links to home. (hana, priya, tom, sam, ines)
+A12 minor. About from an inner page triggers a long smooth scroll; mid-scroll the header shifts and Method shows as current; Method stays highlighted after scrolling back to top. (priya, ines, hana)
+A13 minor. Inline text links under 44px tall. (several)
+A14 minor. Blank gap with a lone cyan cursor bar under the "AWS Support policy v19 to v20" pill / timeline draws in pieces. (priya, hana, tom)
+A15 minor. Empty ~250px gap on /work/ while search controls and the first image load (slow 3G). (tom)
+A16 minor. "Contact on LinkedIn" in the hero sits on the fold of the first screen on a Galaxy S8 (only top pixels visible). (tom)
+A17 minor. Home card reading order: finding and chip list before the h3 product heading. (sam)
+A18 minor. Screenshots are Tab stops to raw PNGs; figure captions announced twice. (sam)
+A19 minor. PolicyLens wording still differs: home card quotes 21 of 30 without the "not production accuracy" caveat; MFA miss worded differently on home and case page; limits worded differently on home, All work and case page; All work says "real AWS incident", case page says "real AWS change". (ines)
+A20 minor. Unexplained jargon: "grounding check", "deterministic permission check", "set 5/heldout5"; "grounding check" seems to contradict "the browser demo has no AI". (ines, priya)
+A21 cosmetic. Decorative vertical lines cross body text in dark sections. (george, priya, ines)
+A22 cosmetic. Focus ring overlaps the line above and is clipped at the bottom of the viewport. (sam)
+A23 cosmetic. Translucent sticky header shows body text behind it. (tom)
+A24 cosmetic. Copy slips: missing full stop in a Limits line; "1 project and 0 code examples". (priya)

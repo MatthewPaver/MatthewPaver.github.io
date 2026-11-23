@@ -1,0 +1,19 @@
+{"score": 6, "goal_reached": "partly", "actions": 19,
+ "issues": [
+  {"title": "Career summary (current role, years, certs, degree) buried at bottom of a 13,400px home page", "severity": "major", "page": "/", "screens": ["01","07","08","09","10"], "repro": ["goto /", "tapRole link About"]},
+  {"title": "CV (PDF) links to a GitHub blob viewer page in the same tab, not the PDF", "severity": "major", "page": "/", "screens": ["10","11"], "repro": ["goto /", "tapRole link About", "scroll 450", "scroll 450", "scroll 450", "tapXY 47,419"]},
+  {"title": "No email or direct contact; LinkedIn is the only contact route", "severity": "major", "page": "/", "screens": ["10"], "repro": ["goto /", "tapRole link About", "scroll 450", "scroll 450", "scroll 450"]},
+  {"title": "'See all work' and 'Pause animation' run together with no gap", "severity": "minor", "page": "/", "screens": ["03","05","19"], "repro": ["goto /", "scroll 450", "scroll 450"]},
+  {"title": "Tapping About lands short and header marks 'Method' as current", "severity": "minor", "page": "/#about", "screens": ["07"], "repro": ["goto /", "tapRole link About"]},
+  {"title": "Header changes between home and /work/ (About disappears, logo and CV link shrink)", "severity": "minor", "page": "/work/", "screens": ["01","13"], "repro": ["goto /", "tapRole link All work"]},
+  {"title": "Jargon on first screens (5 selected of 7, s3:GetObject, line 1640, normalises)", "severity": "minor", "page": "/", "screens": ["01","02","03"], "repro": ["goto /", "scroll 450", "scroll 450"]},
+  {"title": "PolicyLens card repeated twice back to back, plus empty band with stray cyan bar", "severity": "cosmetic", "page": "/", "screens": ["02","03","04","06"], "repro": ["goto /", "scroll 450", "scroll 450", "scroll 450"]},
+  {"title": "Inline source link 'AWS security bulletin AWS-2021-007' is 38px high", "severity": "minor", "page": "/", "screens": ["06"], "repro": ["goto /", "scroll 1750"]}
+ ],
+ "improvements": [
+  {"title": "Credentials strip and contact button under the hero", "impact": "high", "screens": ["01","08"], "why": "Experience that earns a call is only reached after ~11,800px of scrolling."},
+  {"title": "Link CV (PDF) to the PDF itself", "impact": "high", "screens": ["10","11"], "why": "Current link opens a GitHub viewer page and leaves the site."},
+  {"title": "Add an email link next to LinkedIn", "impact": "high", "screens": ["10"], "why": "Busy hiring managers want a one-tap reply route without logging in to LinkedIn."},
+  {"title": "Drop the duplicate PolicyLens card and the empty band", "impact": "medium", "screens": ["03","04","06"], "why": "Repetition pushes the other projects and About further down a long page."},
+  {"title": "Consistent header across pages; space out See all work / Pause animation", "impact": "low", "screens": ["05","13"], "why": "About vanishes on /work/; merged controls read as one phrase."}
+ ]}

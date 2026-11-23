@@ -55,7 +55,7 @@ test('F03 the employer and background are on the first screen of a typical phone
   }
 });
 
-test('F04 F11 header links stay on screen and the CV stays in the header on phones, including at 200% text', async ({ browser }) => {
+test('F04 F11 every header link is reachable and the CV stays in the header on phones, and large text does not grow the pinned header', async ({ browser }) => {
   for (const scale of [1, 2]) {
     for (const width of [320, 412]) {
       const context = await browser.newContext({ viewport: { width, height: 800 } });
@@ -63,15 +63,19 @@ test('F04 F11 header links stay on screen and the CV stays in the header on phon
       if (scale === 2) await doubleText(page);
       for (const path of HEADER_PAGES) {
         await page.goto(path);
+        const label = `${path} at ${width}px and ${scale * 100}% text`;
         const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-        await expect(nav.getByRole('link', { name: 'CV (PDF)', exact: true })).toBeVisible();
-        await expect(nav.getByRole('link', { name: 'About', exact: true })).toBeVisible();
-        for (const box of await nav.locator('.nav-links a').evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()))) {
-          expect(box.left, `${path} at ${width}px and ${scale * 100}% text`).toBeGreaterThanOrEqual(0);
-          expect(box.right, `${path} at ${width}px and ${scale * 100}% text`).toBeLessThanOrEqual(width + 1);
+        // One row: the pinned header stays short; links that do not fit scroll sideways inside it.
+        const header = await page.locator('.topbar-shell').boundingBox();
+        expect(header!.height, label).toBeLessThanOrEqual(scale === 2 ? 110 : 80);
+        for (const name of ['All work', 'About', 'CV (PDF)']) {
+          const link = nav.getByRole('link', { name, exact: true });
+          await link.scrollIntoViewIfNeeded();
+          const box = await link.boundingBox();
+          expect(box!.x, `${name}, ${label}`).toBeGreaterThanOrEqual(0);
+          expect(box!.x + box!.width, `${name}, ${label}`).toBeLessThanOrEqual(width + 1);
         }
-        const mark = page.locator('.brand-mark');
-        expect(await mark.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        expect(await page.locator('.brand-mark').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
       }
       await context.close();
     }
@@ -163,10 +167,11 @@ test('F18 home card links have unique names that say which product they open', a
   const names = await page.locator('.work-row .row-actions a').evaluateAll(links => links.map(link => link.textContent!.replace(/\s+/g, ' ').trim()));
   expect(new Set(names).size).toBe(names.length);
   await expect(page.locator('#case-policylens').getByRole('link', { name: 'Evidence, cases and limits for PolicyLens', exact: true })).toHaveAttribute('href', './work/policylens/');
-  // Whole-card duplicates of the named buttons stay clickable but leave the keyboard and screen-reader order.
+  // Whole-card links are named by their own visible content, so the name matches what is shown
+  // and screen-reader users keep the card details (no hidden labels, nothing aria-hidden).
   for (const card of await page.locator('a.row-card').all()) {
-    await expect(card).toHaveAttribute('tabindex', '-1');
-    await expect(card).toHaveAttribute('aria-hidden', 'true');
+    expect(await card.getAttribute('aria-label')).toBeNull();
+    expect(await card.getAttribute('aria-hidden')).toBeNull();
   }
 });
 
@@ -178,6 +183,8 @@ test('F20 F21 the PolicyLens case page opens the example its introduction descri
   await expect(primary).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/');
   await expect(page.locator('.case-actions').getByRole('link', { name: 'Open the real AWS change', exact: true })).toHaveAttribute('href', /example=aws-incident/);
   await expect(page.locator('.case-note')).toContainText('Source: the PolicyLens README (the repository is called iam-policy-auditor).');
+  await page.goto('/work/');
+  await expect(page.locator('.work-card[data-slug="policylens"]').getByRole('link', { name: 'Open the real AWS change', exact: true })).toBeVisible();
 });
 
 test('F22 F26 large text keeps the search hint short and breaks the policy action at its colon', async ({ page }) => {

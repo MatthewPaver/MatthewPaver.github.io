@@ -1,0 +1,18 @@
+{"score": 7, "goal_reached": "yes", "actions": 26,
+ "issues": [
+  {"title": "PolicyLens limits contradict each other: All work says account-wide checks run locally, home and case page say it does not assess a whole account", "severity": "major", "page": "/work/", "screens": ["04","08","18"], "repro": ["goto /", "scroll 600 x3", "tapText Evidence, cases and limits", "scroll to Limits", "goto /work/", "scroll 700"]},
+  {"title": "Case page opens on a made-up database example, not the S3 finding the home card leads with", "severity": "minor", "page": "/work/policylens/", "screens": ["02","05","06"], "repro": ["goto /", "scroll 600 x3", "tapText Evidence, cases and limits"]},
+  {"title": "Evidence paragraph jargon: 'set 5', 'committed fixture', 'statement S2 at after.json:10'", "severity": "minor", "page": "/work/policylens/", "screens": ["07","11"], "repro": ["goto /work/policylens/", "scroll 650 x2"]},
+  {"title": "README link goes to repo iam-policy-auditor with no note that this is PolicyLens", "severity": "minor", "page": "/work/policylens/", "screens": ["05","14"], "repro": ["goto /work/policylens/", "tapText Source: the PolicyLens README"]},
+  {"title": "Top navigation differs on home, case page and All work; Method and About vanish", "severity": "minor", "page": "/work/policylens/", "screens": ["01","05","17"], "repro": ["goto /", "tapText Evidence, cases and limits", "tapText Home", "tapText See all seven on All work"]},
+  {"title": "Inline evidence links under 44px, narrow inner-page nav links, unnamed screenshot link", "severity": "minor", "page": "/work/policylens/", "screens": ["04","12","13","18"], "repro": ["goto /work/policylens/", "scroll 650 x6"]},
+  {"title": "'See all workPause animation' run together; stray caret bar and gap under chip; decorative lines touch text on Method", "severity": "cosmetic", "page": "/", "screens": ["02","03","21","22"], "repro": ["goto /", "scroll 600", "scroll 600", "tapText Method", "scroll 700"]},
+  {"title": "Before and after screenshots unreadable at phone width", "severity": "cosmetic", "page": "/work/policylens/", "screens": ["10"], "repro": ["goto /work/policylens/", "scroll 650 x5"]}
+ ],
+ "improvements": [
+  {"title": "One identical PolicyLens limit sentence on every page", "impact": "high", "screens": ["04","08","18"], "why": "Conflicting limits make a sceptic doubt every other claim."},
+  {"title": "Link the S3 headline straight to the case page's real AWS evidence", "impact": "medium", "screens": ["02","05","07"], "why": "The visitor lands on a different, made-up example."},
+  {"title": "Plain-English evidence paragraph plus repo name beside README link", "impact": "medium", "screens": ["07","14"], "why": "'set 5' and 'fixture' are unexplained; repo name mismatch looks like a different project."},
+  {"title": "Same top nav on all pages", "impact": "medium", "screens": ["01","05","17"], "why": "Method and About disappear after leaving home."},
+  {"title": "44px inline links and an accessible name for the screenshot link", "impact": "low", "screens": ["04","12","13"], "why": "Evidence links are 18-22px tall; image link reads as empty."}
+ ]}

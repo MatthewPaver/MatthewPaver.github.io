@@ -57,9 +57,9 @@ test("homepage is a compact public portfolio with a personal introduction", asyn
   await expect(page.getByRole("heading", { name: "Selected work", exact: true })).toBeVisible();
   await expect(page.locator(".work-row")).toHaveCount(5);
   await expect(page.locator(".hero-actions").getByRole("link", { name: "Open the PolicyLens example", exact: true })).toHaveAttribute("href", "https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident");
-  await expect(page.locator(".hero-actions .hero-cv-link")).toHaveAttribute(
+  await expect(page.locator(".hero-actions .hero-cv-link").first()).toHaveAttribute(
     "href",
-    "https://github.com/MatthewPaver/MatthewPaver/blob/main/CV.pdf",
+    "./assets/CV.pdf",
   );
   await expect(page.getByText("Private", { exact: true })).toHaveCount(0);
 });
@@ -95,13 +95,13 @@ test("selected work exposes real public results, boundaries and case routes", as
   const policy = page.locator('[data-project="policylens"]');
   await expect(policy).toContainText('s3:GetObject');
   await expect(policy).toContainText('line 1640');
-  await expect(policy).toContainText('Does not assess a whole AWS account or approve deployment');
-  await expect(policy.getByRole('link', {name:'Evidence, cases and limits',exact:true})).toHaveAttribute('href','./work/policylens/');
+  await expect(policy).toContainText('Does not prove a whole AWS account is safe or approve deployment');
+  await expect(policy.getByRole('link', {name:/^Evidence, cases and limits for /})).toHaveAttribute('href','./work/policylens/');
   const project = page.locator('[data-project="projectlens"]');
   await expect(project).toContainText('913 days');
   await expect(project).toContainText('31/12/2027');
   await expect(project).toContainText('01/07/2030');
-  await expect(project.getByRole('link', {name:'Evidence, cases and limits',exact:true})).toHaveAttribute('href','./work/projectlens/');
+  await expect(project.getByRole('link', {name:/^Evidence, cases and limits for /})).toHaveAttribute('href','./work/projectlens/');
 });
 
 test("live results remain readable and biography stays separate from project evidence", async ({ page }) => {
@@ -132,7 +132,7 @@ test("hero leads only with PolicyLens and selected work links its real source", 
   await expect(hero.getByRole('link', {name:'Open the PolicyLens example', exact:true})).toHaveAttribute('href','https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
   await expect(hero.locator('.check-lane, .check-explainer, .screening-caption')).toHaveCount(0);
   await expect(hero.locator('.button.primary')).toHaveCount(1);
-  await expect(hero.locator('.lc-title')).toHaveText('Stop: the support role could read every object in every S3 bucket');
+  await expect(hero.locator('.lc-title')).toHaveText('Stop: the support role could read every file in every S3 storage bucket');
   await expect(policy.locator('.lc-title')).toHaveCount(0);
 });
 

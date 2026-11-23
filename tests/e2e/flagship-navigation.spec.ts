@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 // Homepage primary labels are honesty-first: live demos say "Open the example",
  // RAG says "Inspect a saved run" because that page does not re-run search.
 const products = [
-  ['ProjectLens', 'projectlens', 'https://matthewpaver.github.io/ProjectLens/change-assurance.html', 'ProjectLens', 'Open the example', 'Try ProjectLens'],
-  ['PolicyLens', 'policylens', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident', 'iam-policy-auditor', 'Open the example', 'Try PolicyLens'],
+  ['ProjectLens', 'projectlens', 'https://matthewpaver.github.io/ProjectLens/change-assurance.html', 'ProjectLens', 'Open the example in ProjectLens', 'Try ProjectLens'],
+  ['PolicyLens', 'policylens', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident', 'iam-policy-auditor', 'Open the example in PolicyLens', 'Open the real AWS change'],
   ['RAG Regression Gate', 'rag-regression-gate', '../../demos/rag-gate/', 'rag-retrieval-gate', 'Inspect a saved run', 'Inspect a saved run'],
 ] as const;
 
@@ -13,7 +13,7 @@ for (const [name, slug, demo, repo, homeCta, caseCta] of products) {
     await page.goto('/#selected');
     const panel = page.locator(`[data-project="${slug}"]`);
     await expect(panel.getByRole('link', { name: homeCta, exact: true })).toBeVisible();
-    await panel.getByRole('link', { name: 'Evidence, cases and limits', exact: true }).click();
+    await panel.getByRole('link', { name: /^Evidence, cases and limits for / }).click();
     await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
     await expect(page.locator('.case-note h1')).toContainText(name);
     await expect(page.getByRole('heading', { name: 'The decision it supports', exact: true })).toBeVisible();
@@ -41,7 +41,7 @@ test('all three flagship cases remain reachable with JavaScript disabled', async
   for (const [, slug, , , homeCta] of products) {
     const card = page.locator(`[data-project="${slug}"]`);
     await expect(card.getByRole('link', { name: homeCta, exact: true })).toBeVisible();
-    await card.getByRole('link', { name: 'Evidence, cases and limits', exact: true }).click();
+    await card.getByRole('link', { name: /^Evidence, cases and limits for / }).click();
     await expect(page.locator('.case-actions a').first()).toBeVisible();
     await page.getByRole('link', { name: 'Home', exact: true }).click();
   }

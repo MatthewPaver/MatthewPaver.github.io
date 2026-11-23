@@ -27,7 +27,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="alternate" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js-enabled");</script>
-    <link rel="stylesheet" href="./styles.css?v=20261028-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261123-1" />
     <link rel="stylesheet" href="./landing.css?v=20261028-1" />
     <link rel="stylesheet" href="./d2.css" />
     <link rel="stylesheet" href="./lower.css" />
@@ -80,7 +80,7 @@
           <a href="./work/">All work</a>
           <a href="#contract" data-nav-section="contract">Method</a>
           <a href="#about" data-nav-section="about">About</a>
-          <a href="https://github.com/MatthewPaver/MatthewPaver/blob/main/CV.pdf">CV (PDF)</a>
+          <a href="./assets/CV.pdf">CV (PDF)</a>
         </div>
       </nav>
     </div>
@@ -93,10 +93,13 @@
             <h1>I build checks people can inspect before they decide.</h1>
             <p class="lede">Matthew Paver, AI solutions architect. Prototypes that check AWS cloud permission changes, project schedule updates and AI document search. The public demos use fixed, repeatable checks and show the source beside each finding. A person still makes the call.</p>
             <!-- Inventory strip: tells a first-time visitor what is on this page before they scroll. -->
-            <p class="hero-inventory">5 selected of 7: three review tools, a booking prototype and a data pipeline, all personal prototypes you can inspect. <a href="./work/">See all seven on All work</a></p>
+            <p class="hero-inventory">Five of my seven public projects are below: three review tools, a booking prototype and a data pipeline. All are personal prototypes you can inspect. <a href="./work/">See all seven on All work</a></p>
+            <!-- Career line: employer and background on the first screen, full detail under About. -->
+            <p class="hero-career">Now an Automation &amp; AI Consultant at Ciklum, placed at Trustpilot. Before that, six years at Projecting Success. <a href="#about">About me</a></p>
             <div class="hero-actions">
               <a class="button primary" href="https://matthewpaver.github.io/iam-policy-auditor/?view=review&amp;example=aws-incident">Open the PolicyLens example</a>
-              <a class="hero-cv-link" href="https://github.com/MatthewPaver/MatthewPaver/blob/main/CV.pdf">CV (PDF)</a>
+              <a class="hero-cv-link" href="./assets/CV.pdf">CV (PDF)</a>
+              <a class="hero-cv-link" href="https://www.linkedin.com/in/matthew-paver-534262166/">Contact on LinkedIn</a>
             </div>
           </div>
           <!-- The hero keeps one product surface. The old check lane, glossary and source essay were removed so the Stop finding is stated once. -->
@@ -104,11 +107,11 @@
             <div class="live-card is-found" data-hero-card><div class="lc-frame" data-ui><div class="lc lc--policylens" data-card="policylens">
                   <div class="lc-bar"><span class="lc-mark">PolicyLens</span> <span class="lc-meta">Real public data: AWS Support policy</span></div>
                   <div class="lc-body">
-                    <p class="lc-title">Stop: the support role could read every object in every S3 bucket</p>
-                    <p class="lc-status">AWSSupportServiceRolePolicy, v19 to v20<span class="visually-hidden">,</span><br /> <time datetime="2021-12-21">21 December 2021</time></p>
-                    <div class="policy-finding" data-flag><strong><code>s3:GetObject</code></strong> <span>on <code>*</code> (all objects)<span class="visually-hidden">,</span></span> <span>line 1640</span></div>
+                    <p class="lc-title">Stop: the support role could read every file in every S3 storage bucket</p>
+                    <p class="lc-status">AWS<wbr>Support<wbr>Service<wbr>Role<wbr>Policy, v19 to v20<span class="visually-hidden">,</span><br /> <time datetime="2021-12-21">21 December 2021</time></p>
+                    <div class="policy-finding" data-flag><strong><code>s3:<wbr>GetObject</code></strong> <span>on <code>*</code> (all objects)<span class="visually-hidden">,</span></span> <span>line 1640</span></div>
                     <p class="lc-status">+40 lower-risk additions</p>
-                    <p class="lc-status">A finding in the policy text only. AWS says its support systems could not use the permission, and reverted it. Line 1640 is in the policy as PolicyLens normalises it; it is line 1642 in the raw AWS file.</p>
+                    <p class="lc-status">A finding in the policy text only. AWS says its support systems could not use the permission, and reverted it. Line 1640 is the line number in PolicyLens’s tidied copy of the policy; it is line 1642 in the raw AWS file.</p>
                   </div>
                 </div></div></div>
           </section>
@@ -142,7 +145,7 @@
                 <div class="row-media"><div class="row-card live-card is-found"><div class="lc-frame" data-ui><div class="lc lc--policylens" data-card="policylens">
                   <div class="lc-bar"><span class="lc-mark">PolicyLens</span> <span class="lc-meta">Real public data, 21 December 2021</span></div>
                   <div class="lc-body">
-                    <div class="policy-finding"><strong><code>s3:GetObject</code></strong> <span>on <code>*</code> (all objects)<span class="visually-hidden">,</span></span> <span>line 1640</span></div>
+                    <div class="policy-finding"><strong><code>s3:<wbr>GetObject</code></strong> <span>on <code>*</code> (all objects)<span class="visually-hidden">,</span></span> <span>line 1640</span></div>
                     <p class="lc-status">Source: <a href="https://aws.amazon.com/security/security-bulletins/AWS-2021-007/">AWS security bulletin AWS-2021-007</a>. AWS says its support systems could not use the permission, and reverted it.</p>
                   </div>
                 </div></div></div></div>
@@ -151,9 +154,9 @@
                   <p class="row-question">For cloud engineers reviewing a proposed AWS access change</p>
                   <p class="row-summary">Compare two policy versions and inspect newly allowed access with the policy lines behind it. Optional AI explanations appear only if a grounding check passes.</p>
                   <p class="row-observe"><strong>Evidence.</strong> It gave the expected answer on <strong>21 of 30</strong> labelled test policy changes. It wrongly passed a made-up change that removes multi-factor authentication (MFA), the second sign-in check.</p>
-                  <dl class="row-proof"><div><dt>Limits</dt><dd>Can miss dangerous changes. Does not assess a whole AWS account or approve deployment</dd></div></dl>
+                  <dl class="row-proof"><div><dt>Limits</dt><dd>Can miss dangerous changes. Does not prove a whole AWS account is safe or approve deployment</dd></div></dl>
                   <p class="row-tech">Node.js, AWS Identity and Access Management (IAM), AI evaluation</p>
-                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/iam-policy-auditor/?view=review&amp;example=aws-incident">Open the example</a><a class="row-link project-link" href="./work/policylens/">Evidence, cases and limits</a></div>
+                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/iam-policy-auditor/?view=review&amp;example=aws-incident">Open the example<span class="visually-hidden"> in PolicyLens</span></a><a class="row-link project-link" href="./work/policylens/">Evidence, cases and limits<span class="visually-hidden"> for PolicyLens</span></a></div>
                 </div>
               </div>
             </div>
@@ -176,7 +179,7 @@
                   <p class="row-observe"><strong>Evidence.</strong> It gave the expected answer on <strong>29 of 40</strong> labelled test project updates.</p>
                   <dl class="row-proof"><div><dt>Example</dt><dd>E-7 Wedgetail: the published end date moves by 913 days</dd></div><div><dt>Limits</dt><dd>Found only <strong>3 of 10</strong> labelled contradictions in public project updates. Does not establish delay cause or approve a change</dd></div></dl>
                   <p class="row-tech">Browser JavaScript, Python, Playwright</p>
-                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/ProjectLens/public-evidence.html?project=MOD_0120_2021-Q2">Open the example</a><a class="row-link project-link" href="./work/projectlens/">Evidence, cases and limits</a></div>
+                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/ProjectLens/public-evidence.html?project=MOD_0120_2021-Q2">Open the example<span class="visually-hidden"> in ProjectLens</span></a><a class="row-link project-link" href="./work/projectlens/">Evidence, cases and limits<span class="visually-hidden"> for ProjectLens</span></a></div>
                 </div>
               </div>
             </div>
@@ -185,7 +188,7 @@
             <div class="shell work-row-inner">
               <div class="row-check rc--fail" data-row-check><ul class="rc-in" aria-label="Checked"><li class="rc-chip">Approved retention policy</li><li class="rc-chip is-flag">2022 proposal</li></ul><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-node"><span class="rc-dot" aria-hidden="true"></span>RAG Regression Gate finds</p><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-out"><strong>Hold this update<span class="visually-hidden">.</span></strong> <span class="rc-note">The current policy is still found, but the outdated proposal now ranks above it.</span></p></div>
               <div class="work-row-grid">
-                <div class="row-media"><a class="row-card live-card is-found" href="./demos/rag-gate/" aria-label="RAG Regression Gate on the retention question: hold this update, because the 2022 proposal now ranks above the approved retention policy. Open RAG Regression Gate."><div class="lc-frame" data-ui><div class="lc lc--rag" data-card="rag"><div class="lc-bar"><span class="lc-mark">RAG Regression Gate</span> <span class="lc-meta">Saved test results for 6 example staff questions</span></div><div class="lc-body"><p class="lc-question">How long should raw customer event records be retained?</p><div class="lc-decision"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><path d="M15 7v10m0 4v2"/></svg><div><b>Hold this update<span class="visually-hidden">.</span></b> <p>The current policy is still found, but the outdated proposal now ranks above it.</p></div></div><div class="lc-rankings"><section class="lc-before"><p class="lc-rank-head">Before update</p><ol><li><b>1</b><span class="lc-src">Approved retention policy</span><span class="lc-pill lc-pill--current">Current</span></li><li><b>2</b><span class="lc-src">2022 proposal</span><span class="lc-pill lc-pill--old">Unapproved proposal</span></li></ol></section><section><p class="lc-rank-head">After update</p><ol><li data-flag><b>1</b><span class="lc-src">2022 proposal</span><span class="lc-pill lc-pill--old">Unapproved proposal</span></li><li><b>2</b><span class="lc-src">Approved retention policy</span><span class="lc-pill lc-pill--current">Current</span></li></ol></section></div></div></div></div></a></div>
+                <div class="row-media"><a class="row-card live-card is-found" href="./demos/rag-gate/" tabindex="-1" aria-hidden="true"><div class="lc-frame" data-ui><div class="lc lc--rag" data-card="rag"><div class="lc-bar"><span class="lc-mark">RAG Regression Gate</span> <span class="lc-meta">Saved test results for 6 example staff questions</span></div><div class="lc-body"><p class="lc-question">How long should raw customer event records be retained?</p><div class="lc-decision"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><path d="M15 7v10m0 4v2"/></svg><div><b>Hold this update<span class="visually-hidden">.</span></b> <p>The current policy is still found, but the outdated proposal now ranks above it.</p></div></div><div class="lc-rankings"><section class="lc-before"><p class="lc-rank-head">Before update</p><ol><li><b>1</b><span class="lc-src">Approved retention policy</span><span class="lc-pill lc-pill--current">Current</span></li><li><b>2</b><span class="lc-src">2022 proposal</span><span class="lc-pill lc-pill--old">Unapproved proposal</span></li></ol></section><section><p class="lc-rank-head">After update</p><ol><li data-flag><b>1</b><span class="lc-src">2022 proposal</span><span class="lc-pill lc-pill--old">Unapproved proposal</span></li><li><b>2</b><span class="lc-src">Approved retention policy</span><span class="lc-pill lc-pill--current">Current</span></li></ol></section></div></div></div></div></a></div>
                 <div class="row-copy">
                   <div class="row-title"><h3 id="h-rag-regression-gate">RAG Regression Gate</h3><span>AI assistants</span></div>
                   <p class="row-question">For teams with an AI assistant that looks up documents before it answers</p>
@@ -193,7 +196,7 @@
                   <p class="row-observe"><strong>Evidence.</strong> In a saved run of <strong>6 example questions</strong>, an unapproved 2022 proposal overtook the approved policy after an update, so the gate held it.</p>
                   <dl class="row-proof"><div><dt>Example</dt><dd>An old 365-day proposal now ranks above the approved 30-day policy</dd></div><div><dt>Limits</dt><dd>Checks which documents are found, not whether the answer is right. The page shows a saved run and does not search your documents</dd></div></dl>
                   <p class="row-tech">Python, search testing, automated release checks</p>
-                  <div class="row-actions"><a class="button primary" href="./demos/rag-gate/">Inspect a saved run</a><a class="row-link project-link" href="./work/rag-regression-gate/">Evidence, cases and limits</a></div>
+                  <div class="row-actions"><a class="button primary" href="./demos/rag-gate/">Inspect a saved run</a><a class="row-link project-link" href="./work/rag-regression-gate/">Evidence, cases and limits<span class="visually-hidden"> for RAG Regression Gate</span></a></div>
                 </div>
               </div>
             </div>
@@ -225,7 +228,7 @@
             <div class="shell work-row-inner">
               <div class="row-check rc--warn" data-row-check><ul class="rc-in" aria-label="Checked"><li class="rc-chip">Audiences</li><li class="rc-chip">Daily budget plan</li><li class="rc-chip">Conversions</li><li class="rc-chip is-flag">Ad delivery</li></ul><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-node"><span class="rc-dot" aria-hidden="true"></span>7 data checks</p><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-out"><strong>6 pass, 1 warning<span class="visually-hidden">.</span></strong> <span class="rc-note">5 rows repeat the same campaign and day.</span></p></div>
               <div class="work-row-grid">
-                <div class="row-media"><a class="row-card live-card is-found" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality" aria-label="Marketing ML Lakehouse data checks on made-up sample data: seven checks, six pass and one warning. Open the data checks."><div class="lc-frame" data-ui><div class="lc lc--lake">
+                <div class="row-media"><a class="row-card live-card is-found" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality" tabindex="-1" aria-hidden="true"><div class="lc-frame" data-ui><div class="lc lc--lake">
 <div class="lc-bar"><span class="lc-mark">Marketing ML Lakehouse</span> <span class="lc-meta">Sample-data demo</span></div>
 <div class="lc-body">
 <p class="lc-title">Data checks</p>
@@ -247,7 +250,7 @@
                   <p class="row-observe"><strong>Evidence.</strong> <strong>7 data checks</strong>: 6 pass and 1 warns about five repeated rows.</p>
                   <dl class="row-proof"><div><dt>Example</dt><dd>Five ad-delivery rows repeat the same campaign and day</dd></div><div><dt>Limits</dt><dd>Made-up sample data. The next-day forecast does no better than assuming tomorrow matches today.</dd></div></dl>
 
-                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality">Open the example</a><a class="row-link project-link" href="./preview.html?app=lakehouse">Evidence, cases and limits</a></div>
+                  <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality">Open the example<span class="visually-hidden"> in the Marketing ML Lakehouse</span></a><a class="row-link project-link" href="./preview.html?app=lakehouse">Evidence, cases and limits<span class="visually-hidden"> for the Marketing ML Lakehouse</span></a></div>
                 </div>
               </div>
             </div>
@@ -325,7 +328,7 @@
             <nav class="about-links" aria-label="Contact Matthew Paver">
               <a class="button primary" href="https://www.linkedin.com/in/matthew-paver-534262166/">Contact me on LinkedIn</a>
               <a href="https://github.com/MatthewPaver">GitHub profile</a>
-              <a href="https://github.com/MatthewPaver/MatthewPaver/blob/main/CV.pdf">CV (PDF)</a>
+              <a href="./assets/CV.pdf">CV (PDF)</a>
             </nav>
           </aside>
         </div>
@@ -334,7 +337,7 @@
     </main>
 
     <footer class="lower-footer">
-      <div class="shell"><p>Matthew Paver, AI solutions architect.</p></div>
+      <div class="shell footer-contact"><p>Matthew Paver, AI solutions architect.</p><a href="https://www.linkedin.com/in/matthew-paver-534262166/">Contact on LinkedIn</a><a href="./assets/CV.pdf">CV (PDF)</a></div>
     </footer>
 <!-- lower:end -->
   </body>

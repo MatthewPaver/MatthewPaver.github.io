@@ -222,3 +222,15 @@
   .portfolio-landing .nav-links { gap: 0; }
   .portfolio-landing .nav-links a { padding-inline: 3px; }
 }
+
+/* Verified UX fixes, Nov 2026 */
+.hero-career { margin: 10px 0 0; max-width: 46ch; color: #ccdeec; font-size: 1rem; line-height: 1.5; }
+.hero-career a { color: inherit; }
+.lower-footer .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+.lower-footer .footer-contact a { display: inline-flex; align-items: center; min-height: 44px; color: #f7fbfe; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .hero-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+  /* Three hero actions: the main button keeps its one-line width and the two links wrap beside or below it. */
+  .landing-hero .hero-actions .button { flex: 1 0 auto; }
+}
+[data-ui] .lc-pill { max-width: 100%; }

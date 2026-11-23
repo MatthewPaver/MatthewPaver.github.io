@@ -11,7 +11,7 @@ test('selected rows have direct actions and readable HTML results', async ({ pag
     ['policylens', 'PolicyLens'], ['projectlens', 'ProjectLens'], ['rag-regression-gate', 'RAG Regression Gate'],
   ]) {
     const row = page.locator(`[data-project="${slug}"]`);
-    await expect(row.getByRole('link', {name:'Evidence, cases and limits',exact:true})).toHaveAttribute('href', `./work/${slug}/`);
+    await expect(row.getByRole('link', {name:/^Evidence, cases and limits for /})).toHaveAttribute('href', `./work/${slug}/`);
     await expect(row.locator('[data-card]')).toBeVisible();
     await expect(row.locator('.row-summary')).toBeVisible();
   }
@@ -28,7 +28,7 @@ test('catalogue leads with the strongest AI work: PolicyLens, then ProjectLens',
 
 test('selected evidence keeps measured failures and prototype limits explicit', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero-inventory')).toHaveText('5 selected of 7: three review tools, a booking prototype and a data pipeline, all personal prototypes you can inspect. See all seven on All work');
+  await expect(page.locator('.hero-inventory')).toHaveText('Five of my seven public projects are below: three review tools, a booking prototype and a data pipeline. All are personal prototypes you can inspect. See all seven on All work');
   const policy = page.locator('#case-policylens');
   await expect(policy.locator('.row-observe')).toContainText('21 of 30');
   await expect(policy.locator('.row-observe')).toContainText('wrongly passed a made-up change that removes multi-factor authentication (MFA)');
@@ -55,5 +55,5 @@ test('selected evidence keeps measured failures and prototype limits explicit', 
   const lakehouse = also.locator('#case-lakehouse');
   await expect(lakehouse.locator('.row-observe')).toContainText('7 data checks: 6 pass and 1 warns about five repeated rows');
   await expect(lakehouse.locator('.row-proof')).toContainText('forecast does no better than assuming tomorrow matches today');
-  await expect(lakehouse.getByRole('link', { name: 'Open the example', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/marketing-ml-lakehouse/#quality');
+  await expect(lakehouse.getByRole('link', { name: 'Open the example in the Marketing ML Lakehouse', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/marketing-ml-lakehouse/#quality');
 });

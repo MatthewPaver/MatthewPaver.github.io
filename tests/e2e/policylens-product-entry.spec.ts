@@ -5,10 +5,12 @@ test('PolicyLens product and before/after case stay directly reachable without J
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4321/');
   // Homepage uses plain "Open the example" so the next click is obvious to a stranger.
-  await expect(page.locator('#case-policylens').getByRole('link', { name: 'Open the example', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
+  await expect(page.locator('#case-policylens').getByRole('link', { name: 'Open the example in PolicyLens', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
   await expect(page.locator('.hero-actions').getByRole('link', { name: 'Open the PolicyLens example', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
   await page.goto('http://127.0.0.1:4321/work/policylens/');
-  await expect(page.getByRole('link', { name: 'Try PolicyLens', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
+  // The case page's first button opens the made-up example its introduction describes; the real AWS change is named as such.
+  await expect(page.getByRole('link', { name: 'Try the made-up example', exact: true }).first()).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/');
+  await expect(page.getByRole('link', { name: 'Open the real AWS change', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review&example=aws-incident');
   await expect(page.getByRole('link', { name: 'Check your own policies', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/iam-policy-auditor/?view=review');
   await expect(page.locator('.comparison-pair img')).toHaveCount(2);
   await expect(page.locator('.comparison-pair img').first()).toHaveAttribute('src', /policylens-product-before\.png$/);

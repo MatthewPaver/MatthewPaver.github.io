@@ -11,6 +11,13 @@ const empty = document.querySelector('[data-catalogue-empty]');
 const templates = document.querySelector('#templates');
 let state = readCatalogueState(location.search);
 
+// Every typed word must appear somewhere in the card, in any order. A plural also matches
+// its singular, so "permissions" finds "permission" and "cloud permissions" finds PolicyLens.
+export function matchesQuery(text, query) {
+  const words = query.split(/\s+/).filter(Boolean);
+  return words.every((word) => text.includes(word) || (word.length > 3 && word.endsWith('s') && text.includes(word.slice(0, -1))));
+}
+
 function render() {
   search.value = state.q;
   subject.value = state.category;
@@ -22,8 +29,8 @@ function render() {
   for (const item of items) {
     const modeMatches = state.mode === 'all' || item.dataset.mode.split(' ').includes(state.mode);
     const subjectMatches = state.category === 'all' || item.dataset.category.split(' ').includes(state.category);
-    const text = [item.textContent, item.dataset.problem, item.dataset.solves, item.dataset.proof].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
-    item.hidden = !(modeMatches && subjectMatches && (!query || text.includes(query)));
+    const text = [item.textContent, item.dataset.problem, item.dataset.solves, item.dataset.proof, item.dataset.keywords].filter(Boolean).join(' ').toLocaleLowerCase('en-GB');
+    item.hidden = !(modeMatches && subjectMatches && matchesQuery(text, query));
     if (!item.hidden) item.classList.contains('template-row') ? patterns++ : projects++;
   }
   count.textContent = `${projects} ${projects === 1 ? 'project' : 'projects'} and ${patterns} ${patterns === 1 ? 'code example' : 'code examples'}`;

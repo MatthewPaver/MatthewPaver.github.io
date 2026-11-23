@@ -19,10 +19,10 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.svg" />
     <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js-enabled");</script>
-    <link rel="stylesheet" href="../styles.css?v=20261028-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261123-1" />
     <link rel="stylesheet" href="./catalogue.css?v=20261118-1" />
     <link rel="stylesheet" href="./covers.css?v=20261028-1" />
-    <script src="./catalogue.js?v=20261028-1" type="module"></script>
+    <script src="./catalogue.js?v=20261123-1" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#catalogue">Skip to catalogue</a>
@@ -36,8 +36,8 @@
         <div class="nav-links">
           <a href="../">Home</a>
           <a aria-current="page" href="./">All work</a>
-          <a href="#templates" data-pattern-jump>Code examples</a>
-          <a href="https://github.com/MatthewPaver/MatthewPaver/blob/main/CV.pdf">CV (PDF)</a>
+          <a href="../#about">About</a>
+          <a href="../assets/CV.pdf">CV (PDF)</a>
         </div>
       </nav>
     </header>
@@ -45,7 +45,7 @@
     <main class="shell work-page">
       <header class="work-hero">
         <h1>All work</h1>
-        <p class="lede">Try a tool in your browser, read how it was built or start from working code. Each card says what you can do and what to know first.</p>
+        <p class="lede">Try a tool in your browser, read how it was built or start from <a href="#templates" data-pattern-jump>working code</a>. Each card says what you can do and what to know first.</p>
       </header>
 
       <section id="catalogue" aria-labelledby="catalogue-heading">
@@ -57,7 +57,7 @@
         <div class="catalogue-controls js-only" data-catalogue-controls hidden>
           <label class="search-field">
             <span>Search public work</span>
-            <input type="search" placeholder="Search projects and code…" maxlength="120" autocomplete="off" data-catalogue-search />
+            <input type="search" placeholder="Search projects…" maxlength="120" autocomplete="off" data-catalogue-search />
           </label>
           <div class="work-filters" role="group" aria-label="Choose how to explore">
             <button type="button" data-work-filter="all" aria-pressed="true">All</button>
@@ -72,7 +72,7 @@
         </div>
 
         <div class="work-grid" data-catalogue-grid>
-          <article class="work-card app-card image-card" data-catalogue-item data-mode="browser local" data-slug="policylens" data-category="decision" data-status="Public" data-problem="Reviewers can see a risky policy diff without proving which sensitive request became reachable" data-solves="Turns an IAM policy diff into a cited stop or pass decision" data-proof="Browser review with a checked fix and JSON export; 21 of 30 on labelled test changes; my own 87-case regression benchmark; not yet compared with the AWS simulator">
+          <article class="work-card app-card image-card" data-catalogue-item data-mode="browser local" data-slug="policylens" data-keywords="cloud security permissions access control IAM AWS" data-category="decision" data-status="Public" data-problem="Reviewers can see a risky policy diff without proving which sensitive request became reachable" data-solves="Turns an IAM policy diff into a cited stop or pass decision" data-proof="Browser review with a checked fix and JSON export; 21 of 30 on labelled test changes; my own 87-case regression benchmark; not yet compared with the AWS simulator">
             <div class="app-cover" data-cover="policylens">
               <div class="app-cover-screen">
                 <img src="../assets/previews/policylens-2026-10-28.png" width="1280" height="800" alt="PolicyLens product landing and working permission-change example" loading="eager" decoding="async" />
@@ -82,7 +82,7 @@
               <h3>PolicyLens</h3>
               <p class="work-access">Try in your browser. No account or upload.</p>
               <p>For anyone reviewing an AWS permission change: see what new access it gives, which line causes it and whether a proposed fix works.</p>
-              <dl class="work-card-proof" aria-label="Example and boundary"><div><dt>Try this</dt><dd>A change that suddenly allows deleting a database, and the policy line that allows it.</dd></div><div><dt>Limits</dt><dd>Checks only the policies you give it. Account-wide checks need the local Node.js version.</dd></div></dl>
+              <dl class="work-card-proof" aria-label="Example and boundary"><div><dt>Try this</dt><dd>A change that suddenly allows deleting a database, and the policy line that allows it.</dd></div><div><dt>Limits</dt><dd>Checks only the policies you give it. Reading policies straight from a live AWS account needs the local Node.js version.</dd></div></dl>
               <a class="work-launch" href="https://matthewpaver.github.io/iam-policy-auditor/">Open the example</a>
               <a class="project-link" href="https://matthewpaver.github.io/iam-policy-auditor/?view=review&amp;example=aws-incident">Open the real AWS incident</a>
               <a class="project-link" href="./policylens/">Read the case study</a>
@@ -232,6 +232,7 @@
 
     <footer class="shell footer">
       <p>Public projects only. Private work stays private.</p>
+      <a href="https://www.linkedin.com/in/matthew-paver-534262166/">Contact Matthew on LinkedIn</a>
       <a href="../">Back to selected work</a>
     </footer>
   </body>

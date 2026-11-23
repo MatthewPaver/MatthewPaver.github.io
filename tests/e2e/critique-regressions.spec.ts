@@ -81,7 +81,8 @@ test('Data and ML route includes its two projects and all three patterns', async
 
 test('Code examples navigation escapes an incompatible active filter', async ({ page }) => {
   await page.goto('/work/?mode=browser&category=decision&q=ProjectLens#catalogue');
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Code examples', exact: true }).click();
+  // The Code examples jump moved from the header into the page introduction, so the header stays four links on phones.
+  await page.locator('.work-hero').getByRole('link', { name: 'working code', exact: true }).click();
   await expect(page.locator('.template-row:visible')).toHaveCount(2);
   await expect(page.locator('.work-card:visible')).toHaveCount(0);
 });

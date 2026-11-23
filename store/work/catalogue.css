@@ -40,8 +40,6 @@
 .template-row > span { font-size:.875rem; }
 .catalogue-empty .button { margin-top:20px; }
 @media (max-width:640px) {
-  .topbar .nav-links a:first-child { display:none; }
-  .topbar .nav-links a:nth-child(3) { display:inline-flex; }
   .work-grid { grid-template-columns:1fr; }
   .work-card:last-child { grid-column:auto; }
   .work-card-copy { padding:20px; }

@@ -231,6 +231,6 @@
 @media (max-width: 640px) {
   .hero-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
   /* Three hero actions: the main button keeps its one-line width and the two links wrap beside or below it. */
-  .landing-hero .hero-actions .button { flex: 1 0 auto; }
+  .landing-hero .hero-actions .button { flex: 1 1 auto; max-width: 100%; }
 }
 [data-ui] .lc-pill { max-width: 100%; }

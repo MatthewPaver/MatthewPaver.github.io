@@ -88,6 +88,10 @@ test('F05 hero sample cards do not cut text off at 200% text or 200% zoom', asyn
       .filter(card => card.getClientRects().length && card.scrollWidth > card.clientWidth + 1)
       .map(card => `${card.className} ${card.scrollWidth}>${card.clientWidth}`));
     expect(clipped, `${setup.width}px at ${setup.scale * 100}% text`).toEqual([]);
+    // The three hero actions wrap rather than squash or run past the screen edge.
+    for (const box of await page.locator('.hero-actions a').evaluateAll(els => els.map(el => el.getBoundingClientRect().toJSON()))) {
+      expect(box.right, `hero action at ${setup.width}px and ${setup.scale * 100}% text`).toBeLessThanOrEqual(setup.width + 1);
+    }
     await context.close();
   }
 });
@@ -115,6 +119,19 @@ test('F08 PolicyLens limits use one consistent meaning on home, All work and the
   await expect(card).toContainText('Reading policies straight from a live AWS account needs the local Node.js version.');
   await page.goto('/work/policylens/');
   await expect(page.locator('.case-note')).toContainText('It does not prove a whole AWS account is safe');
+});
+
+test('hero main button stays on one line beside the CV and contact links at normal text size', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const button = page.locator('.hero-actions .button.primary');
+    const lines = await button.evaluate(el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight || '20')));
+    expect(lines, `${width}px`).toBeLessThanOrEqual(2);
+    expect(await button.evaluate(el => el.getClientRects().length)).toBe(1);
+    const range = await button.evaluate(el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; });
+    expect(range, `${width}px button text lines`).toBe(1);
+  }
 });
 
 test('F09 "See all work" and the animation control read as two separate controls on a phone', async ({ page }) => {

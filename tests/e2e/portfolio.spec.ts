@@ -13,8 +13,13 @@ test('portfolio navigation, demos, workplace examples and contact links', async 
   await items.first().click();
   await expect(page.locator('#shipped details[open] p').first()).toBeVisible();
   await page.locator('.top a[href="work.html"]').click();
+  await page.locator('#launch').click();
   await page.locator('#run').click();
   await page.locator('#hold').click();
+  await page.locator('#exit').click();
+  await page.locator('#city').click();
+  await expect(page.locator('#project-title')).toHaveText('Winchester Buyer Check');
+  await page.locator('#dismiss').click();
   for (const slug of ['projectlens','policylens','rag','quicksupply']) {
     await page.locator('article a[href="case-'+slug+'.html"]').first().click();
     await expect(page.locator('main.body')).toBeVisible();

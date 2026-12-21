@@ -9,7 +9,11 @@ test('homepage opens all three evidence-led case studies with real capture pairs
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', `https://matthewpaver.github.io/work/${slug}/`);
     const images = page.locator('.comparison-pair img');
     await expect(images).toHaveCount(2);
-    for (const image of await images.all()) await expect.poll(() => image.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    for (const image of await images.all()) {
+      // The browser defers these lazy images until the reader reaches the comparison.
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
     await expect(page.getByRole('heading', { name: 'Limits', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }

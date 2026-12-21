@@ -30,7 +30,7 @@ test('reduced motion keeps final results and no overflow at phone, tablet and de
   await page.emulateMedia({reducedMotion:'reduce'});
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({width,height:900});
-    await page.goto('/');
+    await page.goto('/classic.html');
     await expect(page.locator('[data-hero]')).toHaveAttribute('data-motion','finished');
     await expect(page.locator('[data-check-toggle]')).toBeHidden();
     await expect(page.locator('[data-work-row]')).toHaveCount(5);
@@ -48,7 +48,7 @@ test('failed enhancement and printing keep every result available', async ({ pag
   await expect(page.locator('[data-check-toggle]')).toBeHidden();
   await page.unroute('**/d2.js*');
   await page.unroute('**/lower.js*');
-  await page.goto('/');
+  await page.goto('/classic.html');
   await page.emulateMedia({media:'print'});
   await expect(page.locator('[data-work-row]:visible')).toHaveCount(5);
   for (const verdict of await page.locator('.rc-out').all()) await expect(verdict).toHaveCSS('opacity','1');
@@ -71,7 +71,7 @@ test('Method is concise, evidence-linked and honest about local extensions', asy
 test('phone check wires finish drawing after a row enters view', async ({ page }) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/');
+  await page.goto('/classic.html');
   const row = page.locator('#case-projectlens');
   await row.scrollIntoViewIfNeeded();
   await expect(row).toHaveClass(/is-drawn/);

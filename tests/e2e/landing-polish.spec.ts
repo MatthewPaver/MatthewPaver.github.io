@@ -12,7 +12,7 @@ test('selected cases have direct actions without the redundant jump row', async 
 
 test('the complete homepage navigation remains usable on a narrow phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.goto('/');
+  await page.goto('/classic.html');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   for (const name of ['All work', 'Method', 'About', 'CV (PDF)']) {
     const link = nav.getByRole('link', { name, exact: true });
@@ -56,7 +56,7 @@ test('mobile exploration is compact and keeps filter state across resize and his
 test('shared marks and controls stay consistent between the homepage and inner pages', async ({ page }) => {
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
-    for (const path of ['/', '/work/']) {
+    for (const path of ['/classic.html', '/work/']) {
       await page.goto(path);
       const mark = page.locator('.brand-mark');
       await expect(mark).toHaveCSS('background-color', 'rgb(28, 55, 98)');

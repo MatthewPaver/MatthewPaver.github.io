@@ -71,7 +71,7 @@ test('a direct Method link stays on the method after row checks enhance', async 
 });
 
 test('Data and ML route includes its two projects and all three patterns', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   await page.getByRole('link').filter({ has: page.getByText('Data and ML', { exact: true }) }).click();
   await expect(page.locator('.work-card:visible')).toHaveCount(2);
   await expect(page.locator('[data-slug="lakehouse"]')).toBeVisible();

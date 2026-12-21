@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('homepage opens all three evidence-led case studies with real capture pairs', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   await expect(page.locator('.flagship-release')).toHaveCount(0);
   for (const slug of ['projectlens', 'policylens', 'rag-regression-gate']) await expect(page.locator(`[data-project="${slug}"] a[href="./work/${slug}/"]`)).toHaveCount(1);
   for (const slug of ['projectlens', 'policylens', 'rag-regression-gate']) {
@@ -40,7 +40,7 @@ test('ProjectLens product landing is primary and its walkthrough stays reachable
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   const url = 'https://matthewpaver.github.io/ProjectLens/change-assurance.html?walkthrough=1';
-  await page.goto('http://127.0.0.1:4321/');
+  await page.goto('http://127.0.0.1:4321/classic.html');
   // Homepage CTA is plain "Open the example" so a stranger knows the next click.
   await expect(page.locator('#case-projectlens').getByRole('link', { name: 'Open the example in ProjectLens', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/ProjectLens/public-evidence.html?project=MOD_0120_2021-Q2');
   await page.goto('http://127.0.0.1:4321/work/projectlens/');

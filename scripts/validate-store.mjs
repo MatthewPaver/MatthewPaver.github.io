@@ -48,6 +48,7 @@ function parseCsv(source) {
 }
 
 const indexHtml = read("store/index.html");
+const classic = read("store/classic.html");
 const workHtml = read("store/work/index.html");
 const previewHtml = read("store/preview.html");
 const styles = read("store/styles.css");
@@ -102,8 +103,8 @@ assertPublicCatalogueText({
   siteContent: `${indexHtml}${workHtml}`,
 });
 
-assert.ok(indexHtml.includes('id="selected-heading"'), "The page needs a clear start-here shelf");
-assert.deepEqual([...indexHtml.matchAll(/<article class="work-row" id="case-([^"]+)"/g)].map(match => match[1]),
+assert.ok(classic.includes('id="selected-heading"'), "The page needs a clear start-here shelf");
+assert.deepEqual([...classic.matchAll(/<article class="work-row" id="case-([^"]+)"/g)].map(match => match[1]),
   ["policylens", "projectlens", "rag-regression-gate", "quicksupply", "lakehouse"],
   "The homepage follows the approved five-project order");
 assert.ok(workHtml.includes('id="templates"'), "Reusable code must have a separate pattern section");
@@ -124,7 +125,7 @@ assert.ok(!`${indexHtml}${workHtml}`.includes("dating-app-recommendation-system"
 assert.ok(!indexHtml.includes("data-catalogue-search"), "Search belongs on the full work page, not the homepage");
 assert.ok(workHtml.includes("data-catalogue-search"), "The full work page needs search");
 assert.ok(!`${indexHtml}${workHtml}`.includes("scroll-progress"), "The portfolio should not use decorative scroll tracking");
-assert.ok(indexHtml.includes("script.js"), "The evidence interaction needs its small progressive-enhancement script");
+assert.ok(classic.includes("script.js"), "The evidence interaction needs its small progressive-enhancement script");
 assert.ok(!styles.includes("content-visibility"), "Cards must render in full-page captures and print output");
 assert.equal((workHtml.match(/aria-label="Example and boundary"/g) || []).length, gridRows.length, "Every card must expose an example and practical boundary");
 

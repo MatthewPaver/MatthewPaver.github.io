@@ -2,10 +2,12 @@
 export function inspectPublicPages(home, catalogue) {
   const content = `${home}\n${catalogue}`;
   return [
-    { name: 'homepage links to all projects', pass: /href="\.\/work\/">All work<\/a>/.test(home) },
-    { name: 'homepage offers the CV', pass: /href="[^"]*\/CV\.pdf"/.test(home) },
-    { name: 'homepage has five selected cases in order', pass: JSON.stringify([...home.matchAll(/<article class="work-row" id="case-([^"]+)"/g)].map(match => match[1])) === JSON.stringify(['policylens', 'projectlens', 'rag-regression-gate', 'quicksupply', 'lakehouse']) },
-    ...['policylens', 'projectlens', 'rag-regression-gate'].map(slug => ({ name: `homepage features ${slug}`, pass: home.includes(`data-project="${slug}"`) && home.includes(`./work/${slug}/`) })),
+
+    { name: 'homepage links to all projects', pass: home.includes('href="work.html"') },
+    { name: 'homepage offers the CV', pass: home.includes('/CV.pdf"') },
+    { name: 'homepage links to workplace projects', pass: home.includes('href="about.html#shipped"') },
+    { name: 'homepage offers a demo', pass: home.includes('href="#demo"') && home.includes('id="demo"') },
+    ...['projectlens', 'policylens', 'rag', 'quicksupply'].map(slug => ({ name: 'homepage features ' + slug, pass: home.includes('href="case-' + slug + '.html"') })),
     { name: 'catalogue has search', pass: catalogue.includes('data-catalogue-search') },
     ...['policylens', 'projectlens', 'rag-regression-gate', 'quicksupply', 'winchester', 'lakehouse', 'hr'].map((slug) => ({
       name: `catalogue includes ${slug}`, pass: catalogue.includes(`data-slug="${slug}"`),

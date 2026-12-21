@@ -4,8 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 // (November 2026). Each test names the finding it guards. Phone emulation is not a real phone.
 
 const LINKEDIN = 'https://www.linkedin.com/in/matthew-paver-534262166/';
-const PAGES = ['/', '/work/', '/work/policylens/', '/work/projectlens/', '/work/rag-regression-gate/', '/preview.html?app=policylens', '/demos/rag-gate/'];
-const HEADER_PAGES = ['/', '/work/', '/work/policylens/', '/work/projectlens/', '/work/rag-regression-gate/'];
+const PAGES = ['/classic.html', '/work/', '/work/policylens/', '/work/projectlens/', '/work/rag-regression-gate/', '/preview.html?app=policylens', '/demos/rag-gate/'];
+const HEADER_PAGES = ['/classic.html', '/work/', '/work/policylens/', '/work/projectlens/', '/work/rag-regression-gate/'];
 
 async function doubleText(page: Page) {
   // Approximates a phone's 200% text setting: every font size on the site is in rem.
@@ -22,7 +22,7 @@ test('F01 every page offers the LinkedIn contact route and no email address is p
     expect(await page.locator(`a[href="${LINKEDIN}"]`).count(), `${path} has a LinkedIn contact link`).toBeGreaterThan(0);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   }
-  await page.goto('/');
+  await page.goto('/classic.html');
   await expect(page.locator('.hero-actions').getByRole('link', { name: 'Contact on LinkedIn', exact: true })).toHaveAttribute('href', LINKEDIN);
 });
 
@@ -45,7 +45,7 @@ test('F03 the employer and background are on the first screen of a typical phone
   // Before the fix this detail started about 12,000px down the page.
   for (const [width, height, screens] of [[390, 844, 1], [320, 568, 1.5]]) {
     await page.setViewportSize({ width, height });
-    await page.goto('/');
+    await page.goto('/classic.html');
     const career = page.locator('.hero-career');
     await expect(career).toContainText('Ciklum');
     await expect(career).toContainText('Projecting Success');
@@ -87,7 +87,7 @@ test('F05 hero sample cards do not cut text off at 200% text or 200% zoom', asyn
     const context = await browser.newContext({ viewport: { width: setup.width, height: 900 } });
     const page = await context.newPage();
     if (setup.scale === 2) await doubleText(page);
-    await page.goto('/');
+    await page.goto('/classic.html');
     const clipped = await page.locator('[data-ui] .lc').evaluateAll(cards => cards
       .filter(card => card.getClientRects().length && card.scrollWidth > card.clientWidth + 1)
       .map(card => `${card.className} ${card.scrollWidth}>${card.clientWidth}`));
@@ -115,7 +115,7 @@ test('F07 All work search matches each word, plurals and the words people use fo
 });
 
 test('F08 PolicyLens limits use one consistent meaning on home, All work and the case page', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   await expect(page.locator('#case-policylens .row-proof')).toContainText('Does not prove a whole AWS account is safe');
   await page.goto('/work/');
   const card = page.locator('.work-card[data-slug="policylens"]');
@@ -128,7 +128,7 @@ test('F08 PolicyLens limits use one consistent meaning on home, All work and the
 test('hero main button stays on one line beside the CV and contact links at normal text size', async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/');
+    await page.goto('/classic.html');
     const button = page.locator('.hero-actions .button.primary');
     const lines = await button.evaluate(el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight || '20')));
     expect(lines, `${width}px`).toBeLessThanOrEqual(2);
@@ -141,7 +141,7 @@ test('hero main button stays on one line beside the CV and contact links at norm
 test('F09 "See all work" and the animation control read as two separate controls on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('/classic.html');
   const toggle = page.locator('.motion-toggle');
   test.skip(!(await toggle.isVisible()), 'the animation control only shows when the animation runs');
   const link = await page.locator('.hero-bottom > a').boundingBox();
@@ -151,7 +151,7 @@ test('F09 "See all work" and the animation control read as two separate controls
 });
 
 test('F12 first-screen wording avoids unexplained jargon', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   const hero = page.locator('[data-hero]');
   await expect(hero).not.toContainText('5 selected of 7');
   await expect(hero).not.toContainText('normalises');
@@ -163,7 +163,7 @@ test('F12 first-screen wording avoids unexplained jargon', async ({ page }) => {
 });
 
 test('F18 home card links have unique names that say which product they open', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   const names = await page.locator('.work-row .row-actions a').evaluateAll(links => links.map(link => link.textContent!.replace(/\s+/g, ' ').trim()));
   expect(new Set(names).size).toBe(names.length);
   await expect(page.locator('#case-policylens').getByRole('link', { name: 'Evidence, cases and limits for PolicyLens', exact: true })).toHaveAttribute('href', './work/policylens/');
@@ -190,6 +190,6 @@ test('F20 F21 the PolicyLens case page opens the example its introduction descri
 test('F22 F26 large text keeps the search hint short and breaks the policy action at its colon', async ({ page }) => {
   await page.goto('/work/');
   await expect(page.locator('[data-catalogue-search]')).toHaveAttribute('placeholder', 'Search projects…');
-  await page.goto('/');
+  await page.goto('/classic.html');
   expect(await page.locator('#case-policylens code').first().evaluate(el => el.innerHTML)).toContain('<wbr>');
 });

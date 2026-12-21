@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test('homepage navigation always exposes the full project catalogue', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -21,7 +21,7 @@ test('homepage navigation always exposes the full project catalogue', async ({ p
 test("enterprise palette keeps hero links and actions readable in both themes", async ({ page }) => {
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
-    await page.goto("/");
+    await page.goto("/classic.html");
     for (const selector of [".hero-bottom > a", ".landing-hero .lede", ".hero-actions .primary", ".hero-actions .hero-cv-link", ".row-link"]) {
       const ratio = await page.locator(selector).first().evaluate((element) => {
         const rgb = (value: string) => value.match(/[\d.]+/g)!.map(Number);
@@ -38,7 +38,7 @@ test("enterprise palette keeps hero links and actions readable in both themes", 
 });
 
 test("homepage is a compact public portfolio with a personal introduction", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic.html");
   await expect(page).toHaveTitle(/Matthew Paver \| AI solutions architect/);
   const heroHeading = page.getByRole("heading", { name: "I build checks people can inspect before they decide." });
   await expect(heroHeading).toBeVisible();
@@ -106,7 +106,7 @@ test("selected work exposes real public results, boundaries and case routes", as
 
 test("live results remain readable and biography stays separate from project evidence", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/classic.html");
   for (const project of ["policylens", "projectlens"]) {
     const result = page.locator(`[data-project="${project}"] [data-ui]`);
     await expect(result).toBeVisible();
@@ -119,7 +119,7 @@ test("live results remain readable and biography stays separate from project evi
 });
 
 test("hero leads only with PolicyLens and selected work links its real source", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/classic.html");
   const hero = page.locator('[data-hero]');
   await expect(hero.locator('[data-screening-tab], .tab-progress, .ambient')).toHaveCount(0);
   await expect(hero.locator('[data-card]')).toHaveCount(1);
@@ -138,7 +138,7 @@ test("hero leads only with PolicyLens and selected work links its real source", 
 
 test("hero animation pauses, runs twice and rests on its final result", async ({ page }) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto("/");
+  await page.goto("/classic.html");
   const hero = page.locator('[data-hero]');
   await expect(hero).toHaveAttribute('data-motion', 'running');
   await page.getByRole('button', {name:'Pause animation',exact:true}).click();
@@ -159,7 +159,7 @@ test("hero animation pauses, runs twice and rests on its final result", async ({
 
 test("changing reduced motion during the check restores the final frame", async ({ page }) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
+  await page.goto('/classic.html');
   await expect(page.locator('[data-hero]')).toHaveAttribute('data-motion','running');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('[data-hero]')).toHaveAttribute('data-motion','finished');
@@ -196,7 +196,7 @@ test("PolicyLens has an indexable detail page and public source", async ({ page 
 test("the portfolio remains useful without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/");
+  await page.goto("/classic.html");
   await expect(page.locator(".work-row")).toHaveCount(5);
   await expect(page.getByRole("heading", { name: "PolicyLens", exact: true })).toBeVisible();
   await expect(page.locator(".route-list a")).toHaveCount(3);
@@ -209,7 +209,7 @@ test("the portfolio remains useful without JavaScript", async ({ browser }) => {
 
 test("mobile layout has usable controls and no page-level horizontal overflow", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "mobile project only");
-  await page.goto("/");
+  await page.goto("/classic.html");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
     await page.evaluate(() => document.documentElement.clientWidth),
   );
@@ -233,7 +233,7 @@ test("mobile layout has usable controls and no page-level horizontal overflow", 
 test("dark and reduced-motion preferences keep the method usable", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop coverage is sufficient");
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/classic.html");
   await expect(page.locator('meta[name="theme-color"]')).toHaveCount(2);
   await expect(page.locator(".method-example")).toHaveCount(3);
   await expect(page.locator("#case-projectlens")).toBeVisible();

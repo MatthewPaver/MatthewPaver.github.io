@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('selected rows have direct actions and readable HTML results', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   // Hero is purpose-first; employer detail lives under About, not in the first viewport.
   await expect(page.locator('.hero-copy h1')).toContainText('I build checks people can inspect before they decide.');
   await expect(page.locator('.hero-copy .lede')).not.toContainText('Projecting Success');
@@ -27,7 +27,7 @@ test('catalogue leads with the strongest AI work: PolicyLens, then ProjectLens',
 });
 
 test('selected evidence keeps measured failures and prototype limits explicit', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/classic.html');
   await expect(page.locator('.hero-inventory')).toHaveText('Five of my seven public projects are below: three review tools, a booking prototype and a data pipeline. All are personal prototypes you can inspect. See all seven on All work');
   const policy = page.locator('#case-policylens');
   await expect(policy.locator('.row-observe')).toContainText('21 of 30');

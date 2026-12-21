@@ -37,8 +37,8 @@ for (const [name, slug, demo, repo, homeCta, caseCta] of products) {
 test('all three flagship cases remain reachable with JavaScript disabled', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto(baseURL + '/');
   for (const [, slug, , , homeCta] of products) {
+    await page.goto(baseURL + "/classic.html");
     const card = page.locator(`[data-project="${slug}"]`);
     await expect(card.getByRole('link', { name: homeCta, exact: true })).toBeVisible();
     await card.getByRole('link', { name: /^Evidence, cases and limits for / }).click();

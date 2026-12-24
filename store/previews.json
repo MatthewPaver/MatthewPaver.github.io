@@ -207,12 +207,12 @@
     "mediaCaption": "Recorded prototype: school request, agency assignment and teacher response.",
     "steps": [
       "The school submits a request for supply cover.",
-      "The agency reviews the request and assigns or offers the work to a teacher.",
+      "The agency reviews the request and offers the work to a teacher.",
       "The teacher responds, and the booking status is visible across the separate role views."
     ],
     "points": [
       "One request can be followed from school submission through agency assignment to teacher acceptance.",
-      "Server-sent events keep the three views in step without manual refresh.",
+      "Server-sent events keep the three dashboards in step without manual refresh.",
       "The public code also includes official DfE vacancy figures as aggregate background. They do not rank teachers and are not part of the published recording."
     ],
     "stack": [

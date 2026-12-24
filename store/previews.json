@@ -213,7 +213,7 @@
     "points": [
       "One request can be followed from school submission through agency assignment to teacher acceptance.",
       "Server-sent events keep the three views in step without manual refresh.",
-      "Newer local work adds official DfE vacancy data for aggregate market context. It does not rank teachers and is not part of the published recording."
+      "The public code also includes official DfE vacancy figures as aggregate background. They do not rank teachers and are not part of the published recording."
     ],
     "stack": [
       "Next.js",

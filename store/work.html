@@ -356,6 +356,7 @@ document.querySelector('#city').onclick=()=>{
 };
 const switches=[...document.querySelectorAll('.switch button')];
 switches.forEach((btn,i)=>btn.onclick=()=>track.scrollLeft=track.scrollWidth*i);
+track.addEventListener('focusin',e=>{const c=e.target.closest('.cover');if(c&&!matchMedia('(min-width: 901px)').matches)track.scrollLeft=c.offsetLeft-track.firstElementChild.offsetLeft});
 track.onscroll=()=>switches.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===Number(track.scrollLeft>track.clientWidth*.4)));
 </script><script>{
  const still=matchMedia('(prefers-reduced-motion: reduce)');

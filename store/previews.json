@@ -203,7 +203,7 @@
     "result": "The recording follows a fictional cover request across the three roles. The shared booking status makes it possible to see whether a request is waiting for assignment or a teacher response.",
     "learning": "The product problem was the handoff, not just the appearance of the old screens. A useful next test would observe real school and agency staff handling a declined offer or a last-minute cancellation. This case does not establish adoption or time savings.",
     "access": "Watch the recorded prototype without installing anything.",
-    "publication": "Historical case study with fictional data. The public source is not a deployment-ready staffing service.",
+    "publication": "The people, schools and bookings in it are fictional.",
     "mediaCaption": "Recorded prototype: school request, agency assignment and teacher response.",
     "steps": [
       "The school submits a request for supply cover.",

@@ -70,3 +70,16 @@ test('a missing page offers a way back', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work.html');
   await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
 });
+
+test('the featured AI search card explains itself on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/work.html');
+  await expect(page.locator('.cover.search .words > span').last()).toBeVisible();
+  await expect(page.locator('.cover.search .words > span').last()).toContainText('Which one should your team trust?');
+});
+
+test('the RAG case names its search methods in plain words', async ({ page }) => {
+  await page.goto('/case-rag.html');
+  await expect(page.locator('body')).toContainText('keyword search (BM25), search by meaning (MiniLM embeddings)');
+  await expect(page.locator('main')).toContainText('combined keyword search with search by meaning');
+});

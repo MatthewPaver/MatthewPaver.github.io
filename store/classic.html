@@ -226,17 +226,17 @@
           </article>
           <article class="work-row" id="case-lakehouse" data-work-row data-project="lakehouse" aria-labelledby="h-lakehouse">
             <div class="shell work-row-inner">
-              <div class="row-check rc--warn" data-row-check><ul class="rc-in" aria-label="Checked"><li class="rc-chip">Audiences</li><li class="rc-chip">Daily budget plan</li><li class="rc-chip">Conversions</li><li class="rc-chip is-flag">Ad delivery</li></ul><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-node"><span class="rc-dot" aria-hidden="true"></span>7 data checks</p><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-out"><strong>6 pass, 1 warning<span class="visually-hidden">.</span></strong> <span class="rc-note">5 rows repeat the same campaign and day.</span></p></div>
+              <div class="row-check rc--warn" data-row-check><ul class="rc-in" aria-label="Checked"><li class="rc-chip">Audiences</li><li class="rc-chip">Daily budget plan</li><li class="rc-chip is-flag">Conversions</li><li class="rc-chip is-flag">Ad delivery</li></ul><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-node"><span class="rc-dot" aria-hidden="true"></span>7 data checks</p><span class="rc-wire" aria-hidden="true"><i></i></span><p class="rc-out"><strong>5 pass, 2 warnings<span class="visually-hidden">.</span></strong> <span class="rc-note">21 bookings look like repeats, and 5 rows repeat the same campaign and day.</span></p></div>
               <div class="work-row-grid">
                 <div class="row-media"><a class="row-card live-card is-found" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality"><div class="lc-frame" data-ui><div class="lc lc--lake">
 <div class="lc-bar"><span class="lc-mark">Marketing ML Lakehouse</span> <span class="lc-meta">Sample-data demo</span></div>
 <div class="lc-body">
 <p class="lc-title">Data checks</p>
-<p class="lk-sum"><b>7 checks</b><span class="lk-pill lk-pass">6 pass</span><span class="lk-pill lk-warn">1 warning</span><span class="lk-pill">0 fail</span></p>
+<p class="lk-sum"><b>7 checks</b><span class="lk-pill lk-pass">5 pass</span><span class="lk-pill lk-warn">2 warnings</span><span class="lk-pill">0 fail</span></p>
 <ul class="lk-list">
 <li><span><b>Audiences<span class="visually-hidden">:</span></b> <small>6 rows</small></span> <em class="lk-pill lk-pass">Pass</em></li>
 <li><span><b>Daily budget plan<span class="visually-hidden">:</span></b> <small>126 rows</small></span> <em class="lk-pill lk-pass">Pass</em></li>
-<li><span><b>Conversions<span class="visually-hidden">:</span></b> <small>319 rows</small></span> <em class="lk-pill lk-pass">Pass</em></li>
+<li data-flag><span><b>Conversions<span class="visually-hidden">:</span></b> <small>319 rows. 21 bookings look like repeats<span class="visually-hidden">.</span></small></span> <em class="lk-pill lk-warn">Warning</em></li>
 <li data-flag><span><b>Ad delivery<span class="visually-hidden">:</span></b> <small>131 rows. 5 rows repeat the same campaign and day<span class="visually-hidden">.</span></small></span> <em class="lk-pill lk-warn">Warning</em></li>
 <li><span><b>One row per campaign per day<span class="visually-hidden">:</span></b> <small>0 repeated</small></span> <em class="lk-pill lk-pass">Pass</em></li>
 <li><span><b>Spend adds up<span class="visually-hidden">:</span></b> <small>£37,847.66 found, £37,847.66 expected</small></span> <em class="lk-pill lk-pass">Pass</em></li>
@@ -247,7 +247,7 @@
                   <div class="row-title"><h4 id="h-lakehouse">Marketing ML Lakehouse</h4><span>Data and ML</span></div>
                   <p class="row-question">For analysts and data engineers who report on ad campaigns</p>
                   <p class="row-summary">Rebuild campaign reporting tables from the raw files and check them. A guide shows how to rebuild it yourself in Python.</p>
-                  <p class="row-observe"><strong>Evidence.</strong> <strong>7 data checks</strong>: 6 pass and 1 warns about five repeated rows.</p>
+                  <p class="row-observe"><strong>Evidence.</strong> <strong>7 data checks</strong>: 5 pass, and 2 warn about 21 bookings that look like repeats and five repeated rows.</p>
                   <dl class="row-proof"><div><dt>Example</dt><dd>Five ad-delivery rows repeat the same campaign and day</dd></div><div><dt>Limits</dt><dd>Made-up sample data. The next-day forecast does no better than assuming tomorrow matches today.</dd></div></dl>
 
                   <div class="row-actions"><a class="button primary" href="https://matthewpaver.github.io/marketing-ml-lakehouse/#quality">Open the example<span class="visually-hidden"> in the Marketing ML Lakehouse</span></a><a class="row-link project-link" href="./preview.html?app=lakehouse">Evidence, cases and limits<span class="visually-hidden"> for the Marketing ML Lakehouse</span></a></div>

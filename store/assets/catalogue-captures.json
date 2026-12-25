@@ -9,9 +9,9 @@
   {
     "file": "lakehouse-quality.png",
     "source": "https://matthewpaver.github.io/marketing-ml-lakehouse/#quality",
-    "state": "Published sample-data checks screen; not a live pipeline run",
-    "capturedAt": "2026-10-28T10:22:14.108Z",
-    "sha256": "4b29733656d56c347dcdfc01fc9e00621671c3195f06f352ec416cdb77f17b75"
+    "state": "Sample-data checks screen from the local lakehouse version 8e8dd7d (run 25 Dec 2026); not a live pipeline run",
+    "capturedAt": "2026-12-25T01:56:26.000Z",
+    "sha256": "c75ce37f58c5be6761760143f24c7fae0a1593295f08a40d9c63e3242b315107"
   },
   {
     "file": "winchester-shortlist.png",

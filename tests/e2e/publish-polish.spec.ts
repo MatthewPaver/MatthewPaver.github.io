@@ -53,7 +53,7 @@ test('selected evidence keeps measured failures and prototype limits explicit', 
   await expect(supply.locator('.row-observe')).toContainText('one request through the separate school, agency and teacher views');
   await expect(supply.locator('.row-proof')).toContainText('made-up data, not a live booking service');
   const lakehouse = also.locator('#case-lakehouse');
-  await expect(lakehouse.locator('.row-observe')).toContainText('7 data checks: 6 pass and 1 warns about five repeated rows');
+  await expect(lakehouse.locator('.row-observe')).toContainText('7 data checks: 5 pass, and 2 warn about 21 bookings that look like repeats and five repeated rows');
   await expect(lakehouse.locator('.row-proof')).toContainText('forecast does no better than assuming tomorrow matches today');
   await expect(lakehouse.getByRole('link', { name: 'Open the example in the Marketing ML Lakehouse', exact: true })).toHaveAttribute('href', 'https://matthewpaver.github.io/marketing-ml-lakehouse/#quality');
 });

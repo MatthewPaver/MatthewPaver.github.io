@@ -17,11 +17,13 @@ concurrency:
 # `store/` is the canonical source. The build copies it to `pages-dist/` and
 # writes indexable detail pages under `/store/apps/<slug>/`.
 #
-# Pages publish is deliberately separate from Playwright. Apt DNS flakes on
-# GitHub runners were cancelling the whole job (10m timeout) after the static
-# site was already built, so the live entrance never updated.
+# The site is published only after the browser journeys pass on the same commit.
+# If they fail, the version already live stays up. The browser install retries,
+# because Ubuntu's package servers sometimes fail; if all three tries fail, use
+# "Re-run failed jobs" on the run.
 jobs:
   deploy:
+    needs: e2e
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -50,8 +52,6 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
-  # Browser journeys stay required for the workflow status, but they must not
-  # sit in front of the Pages upload or one apt blip holds the whole site.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 20

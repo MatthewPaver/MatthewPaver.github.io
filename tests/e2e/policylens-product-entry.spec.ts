@@ -16,7 +16,7 @@ test('PolicyLens product and before/after case stay directly reachable without J
   await expect(page.locator('.comparison-pair img').first()).toHaveAttribute('src', /policylens-product-before\.png$/);
   await expect(page.locator('.comparison-pair img').last()).toHaveAttribute('src', /policylens-product-after\.png$/);
   const data = await (await page.request.get('http://127.0.0.1:4321/previews.json')).json();
-  expect(data.policylens.links.find((link: {primary?:boolean}) => link.primary).href).toBe('https://matthewpaver.github.io/work/policylens/');
+  expect(data.policylens.links.find((link: {primary?:boolean}) => link.primary).href).toBe('https://matthewpaver.github.io/case-policylens.html');
   expect(data.policylens.steps.join(' ')).toContain('correction');
   await context.close();
 });

@@ -37,7 +37,7 @@
     "links": [
       {
         "label": "Read the full case study",
-        "href": "https://matthewpaver.github.io/work/policylens/",
+        "href": "https://matthewpaver.github.io/case-policylens.html",
         "primary": true
       },
       {
@@ -105,7 +105,7 @@
     "links": [
       {
         "label": "Read the full case study",
-        "href": "https://matthewpaver.github.io/work/projectlens/",
+        "href": "https://matthewpaver.github.io/case-projectlens.html",
         "primary": true
       },
       {
@@ -169,7 +169,7 @@
     "links": [
       {
         "label": "Read the full case study",
-        "href": "https://matthewpaver.github.io/work/rag-regression-gate/",
+        "href": "https://matthewpaver.github.io/case-rag.html",
         "primary": true
       },
       {
@@ -203,17 +203,17 @@
     "result": "The recording follows a fictional cover request across the three roles. The shared booking status makes it possible to see whether a request is waiting for assignment or a teacher response.",
     "learning": "The product problem was the handoff, not just the appearance of the old screens. A useful next test would observe real school and agency staff handling a declined offer or a last-minute cancellation. This case does not establish adoption or time savings.",
     "access": "Watch the recorded prototype without installing anything.",
-    "publication": "Historical case study with fictional data. The public source is not a deployment-ready staffing service.",
+    "publication": "The people, schools and bookings in it are fictional.",
     "mediaCaption": "Recorded prototype: school request, agency assignment and teacher response.",
     "steps": [
       "The school submits a request for supply cover.",
-      "The agency reviews the request and assigns or offers the work to a teacher.",
+      "The agency reviews the request and offers the work to a teacher.",
       "The teacher responds, and the booking status is visible across the separate role views."
     ],
     "points": [
       "One request can be followed from school submission through agency assignment to teacher acceptance.",
-      "Server-sent events keep the three views in step without manual refresh.",
-      "Newer local work adds official DfE vacancy data for aggregate market context. It does not rank teachers and is not part of the published recording."
+      "Server-sent events keep the three dashboards in step without manual refresh.",
+      "The public code also includes official DfE vacancy figures as aggregate background. They do not rank teachers and are not part of the published recording."
     ],
     "stack": [
       "Next.js",

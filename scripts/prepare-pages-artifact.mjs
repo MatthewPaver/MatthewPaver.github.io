@@ -197,7 +197,7 @@ function renderAppPage({ previewSlug, preview }) {
       </section>
 
       <footer class="footer">
-        <p>Matthew Paver, AI solutions architect.</p>
+        <p>Matthew Paver, forward deployed engineer.</p>
         <a href="${assetPrefix}/work/" data-catalogue-return>All public work</a>
       </footer>
     </main>

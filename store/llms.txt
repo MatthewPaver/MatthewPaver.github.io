@@ -56,7 +56,7 @@ Rule: do not invent adoption, customer, revenue or accuracy claims
 - Outcome: Makes a three-sided booking handoff visible and testable
 - Proof: Recorded school, agency and teacher handoff; newer DfE context and audit fixes remain local work
 - Available now: Watch the recorded prototype without installing anything.
-- Publication boundary: Historical case study with fictional data. The public source is not a deployment-ready staffing service.
+- Publication boundary: The people, schools and bookings in it are fictional.
 - Preview: https://matthewpaver.github.io/preview.html?app=quicksupply
 - Repo: https://github.com/MatthewPaver/QuickSupply
 - Stack: Next.js, TypeScript, SQLite, Drizzle, SSE

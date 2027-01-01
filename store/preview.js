@@ -5,9 +5,9 @@ const params = new URLSearchParams(window.location.search);
 const slug = (params.get('app') || '').slice(0, 100);
 // These projects have full case pages; the preview points to them rather than duplicating them.
 const CASE_PAGES = {
-  policylens: './work/policylens/',
-  projectlens: './work/projectlens/',
-  'rag-regression-gate': './work/rag-regression-gate/',
+  policylens: './case-policylens.html',
+  projectlens: './case-projectlens.html',
+  'rag-regression-gate': './case-rag.html',
 };
 const returnHref = safeCatalogueReturn(params.get('returnTo'), window.location.origin);
 

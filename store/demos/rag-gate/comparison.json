@@ -527,7 +527,7 @@
       "metric": "mrr_at_k",
       "baseline": 0.9167,
       "candidate": 0.8333,
-      "delta": -0.08339999999999992,
+      "delta": -0.0833,
       "ci_low": null,
       "ci_high": null,
       "verdict": "FAIL",
